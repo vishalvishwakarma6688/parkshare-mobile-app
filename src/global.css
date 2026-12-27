@@ -1,9 +1,40 @@
 :root {
+  /* Fonts */
   --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
+    Inter, 'Spline Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
+
+  /* ParkShare Brand Palette (CSS Variables) */
+  --ps-primary: #6366F1;
+  --ps-primary-dark: #4F46E5;
+  --ps-primary-light: #818CF8;
+  --ps-secondary: #7C3AED;
+  --ps-accent: #10B981;
+  --ps-accent-dark: #059669;
+  --ps-cyan: #06B6D4;
+  --ps-warning: #F59E0B;
+  --ps-danger: #EF4444;
+
+  /* Neutrals */
+  --ps-bg-light: #F8FAFC;
+  --ps-surface-light: #FFFFFF;
+  --ps-surface-muted-light: #F1F5F9;
+  --ps-border-light: #E2E8F0;
+  --ps-text-light: #0F172A;
+  --ps-text-secondary-light: #64748B;
+
+  --ps-bg-dark: #090D16;
+  --ps-surface-dark: #111827;
+  --ps-surface-muted-dark: #1E293B;
+  --ps-border-dark: #334155;
+  --ps-text-dark: #F8FAFC;
+  --ps-text-secondary-dark: #94A3B8;
+
+  /* Gradients */
+  --ps-gradient-brand: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #7C3AED 100%);
+  --ps-gradient-hero: linear-gradient(160deg, #090D16 0%, #1E1B4B 55%, #312E81 100%);
+  --ps-gradient-emerald: linear-gradient(135deg, #10B981 0%, #059669 100%);
 }

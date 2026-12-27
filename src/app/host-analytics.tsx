@@ -1,0 +1,376 @@
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, type Href } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { GradientCard } from '@/components/common';
+import {
+  APP_CONFIG,
+  FontSizes,
+  FontWeights,
+  Gradients,
+  Palette,
+  Radii,
+  ROUTES,
+  Spacing,
+} from '@/constants';
+import { useDemandHeatmap, useHostAnalytics } from '@/hooks';
+import { useAppStore } from '@/store';
+import { formatINR } from '@/utils';
+
+interface HostBadge {
+  code: string;
+  label: string;
+}
+
+interface HostAnalyticsPayload {
+  hostBadges?: Array<HostBadge | string>;
+  summary?: {
+    totalSpots: number;
+    totalCompletedBookings: number;
+    totalEarned: number;
+  };
+  spots?: Array<{
+    id: string;
+    title: string;
+    status: string;
+    city: string;
+    ratingAvg: number;
+    ratingCount: number;
+    totalBookings: number;
+    completedBookings: number;
+    totalEarned: number;
+  }>;
+}
+
+interface HeatmapPayload {
+  center?: { lat: number; lng: number };
+  radiusKm?: number;
+  cells?: Array<{
+    lat: number;
+    lng: number;
+    spotCount: number;
+    bookings30d: number;
+    avgHourlyPrice: number | null;
+    demandScore: number;
+    heatLevel: 'HIGH' | 'MEDIUM' | 'LOW';
+  }>;
+}
+
+const HEAT_RADIUS_OPTIONS = [5, 10, 25] as const;
+
+export default function HostAnalyticsScreen() {
+  const userLocation = useAppStore((s) => s.userLocation);
+  const [radius, setRadius] = useState<number>(10);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const center = useMemo(
+    () =>
+      userLocation ?? {
+        lat: APP_CONFIG.DEFAULT_COORDS.lat,
+        lng: APP_CONFIG.DEFAULT_COORDS.lng,
+        label: `${APP_CONFIG.DEFAULT_CITY} • Sector 62`,
+      },
+    [userLocation]
+  );
+
+  const analyticsQuery = useHostAnalytics();
+  const heatmapQuery = useDemandHeatmap({
+    lat: center.lat,
+    lng: center.lng,
+    radius,
+    gridSizeKm: 2,
+  });
+
+  const analytics = analyticsQuery.data?.data as HostAnalyticsPayload | undefined;
+  const heatmap = heatmapQuery.data?.data as HeatmapPayload | undefined;
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await Promise.all([analyticsQuery.refetch(), heatmapQuery.refetch()]);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  const getHeatColor = (level: 'HIGH' | 'MEDIUM' | 'LOW') => {
+    if (level === 'HIGH') return { bg: 'rgba(244, 63, 94, 0.18)', text: Palette.rose500 };
+    if (level === 'MEDIUM') return { bg: 'rgba(245, 158, 11, 0.18)', text: Palette.amber400 };
+    return { bg: 'rgba(16, 185, 129, 0.16)', text: Palette.emerald400 };
+  };
+
+  return (
+    <LinearGradient colors={Gradients.hero} style={styles.root}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.header}>
+          <Pressable
+            onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
+            style={styles.backBtn}>
+            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+          </Pressable>
+          <View style={styles.flex}>
+            <Text style={styles.headerTitle}>Host Analytics</Text>
+            <Text style={styles.headerSub}>Earnings performance &amp; demand insights</Text>
+          </View>
+        </View>
+
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              tintColor={Palette.emerald400}
+            />
+          }>
+          {/* Summary Hero */}
+          <LinearGradient
+            colors={['#14532D', '#0F172A']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.heroCard}>
+            <Text style={styles.heroLabel}>Lifetime Completed Earnings</Text>
+            <Text style={styles.heroValue}>{formatINR(analytics?.summary?.totalEarned ?? 0)}</Text>
+
+            <View style={styles.statsRow}>
+              <View style={styles.statBox}>
+                <Text style={styles.statNum}>{analytics?.summary?.totalSpots ?? 0}</Text>
+                <Text style={styles.statLbl}>Listings</Text>
+              </View>
+              <View style={styles.statDivider} />
+              <View style={styles.statBox}>
+                <Text style={styles.statNum}>
+                  {analytics?.summary?.totalCompletedBookings ?? 0}
+                </Text>
+                <Text style={styles.statLbl}>Completed</Text>
+              </View>
+            </View>
+
+            {analytics?.hostBadges && analytics.hostBadges.length > 0 ? (
+              <View style={styles.badgeRow}>
+                {analytics.hostBadges.map((badge, idx) => {
+                  const key = typeof badge === 'string' ? badge : badge.code || String(idx);
+                  const label =
+                    typeof badge === 'string'
+                      ? badge.replace(/_/g, ' ')
+                      : badge.label || badge.code.replace(/_/g, ' ');
+                  return (
+                    <View key={key} style={styles.hostBadge}>
+                      <Ionicons name="ribbon-outline" size={11} color={Palette.amber400} />
+                      <Text style={styles.hostBadgeText}>{label}</Text>
+                    </View>
+                  );
+                })}
+              </View>
+            ) : null}
+          </LinearGradient>
+
+          {/* Per-Spot Performance */}
+          <Text style={styles.sectionTitle}>Listing Performance</Text>
+          {analyticsQuery.isLoading ? (
+            <ActivityIndicator color={Palette.emerald400} />
+          ) : !analytics?.spots || analytics.spots.length === 0 ? (
+            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <Text style={styles.subText}>List a parking spot to start tracking analytics.</Text>
+            </GradientCard>
+          ) : (
+            analytics.spots.map((s) => (
+              <Pressable
+                key={s.id}
+                onPress={() => router.push(ROUTES.HOST_SPOT(s.id) as Href)}>
+                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+                  <View style={styles.rowBetween}>
+                    <Text style={styles.cardTitle} numberOfLines={1}>
+                      {s.title}
+                    </Text>
+                    <Text style={styles.earnText}>{formatINR(s.totalEarned)}</Text>
+                  </View>
+                  <Text style={styles.subText}>
+                    {s.city} • {s.status.replace('_', ' ')}
+                  </Text>
+                  <View style={styles.rowBetween}>
+                    <Text style={styles.metaText}>
+                      {s.completedBookings}/{s.totalBookings} bookings completed
+                    </Text>
+                    <View style={styles.inlineRow}>
+                      <Ionicons name="star" size={12} color={Palette.amber400} />
+                      <Text style={styles.ratingText}>
+                        {s.ratingCount > 0 ? s.ratingAvg.toFixed(1) : 'New'}
+                      </Text>
+                    </View>
+                  </View>
+                </GradientCard>
+              </Pressable>
+            ))
+          )}
+
+          {/* Local Demand Heatmap Grid */}
+          <View style={styles.rowBetween}>
+            <Text style={styles.sectionTitle}>Area Demand Heatmap</Text>
+            <Text style={styles.subText} numberOfLines={1}>
+              {center.label}
+            </Text>
+          </View>
+
+          <View style={styles.radiusRow}>
+            {HEAT_RADIUS_OPTIONS.map((r) => (
+              <Pressable
+                key={r}
+                onPress={() => setRadius(r)}
+                style={[styles.radiusChip, radius === r && styles.radiusChipActive]}>
+                <Text style={[styles.radiusText, radius === r && styles.radiusTextActive]}>
+                  {r} km
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+
+          {heatmapQuery.isLoading ? (
+            <ActivityIndicator color={Palette.cyan400} />
+          ) : !heatmap?.cells || heatmap.cells.length === 0 ? (
+            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <Text style={styles.subText}>
+                No active spots found within {radius} km of {center.label}. Try expanding the
+                radius.
+              </Text>
+            </GradientCard>
+          ) : (
+            heatmap.cells.map((cell) => {
+              const heat = getHeatColor(cell.heatLevel);
+              return (
+                <GradientCard
+                  key={`${cell.lat}-${cell.lng}`}
+                  colors={['#151C2F', '#0F172A']}
+                  style={styles.card}>
+                  <View style={styles.rowBetween}>
+                    <View>
+                      <Text style={styles.cardTitle}>
+                        Zone {cell.lat.toFixed(3)}, {cell.lng.toFixed(3)}
+                      </Text>
+                      <Text style={styles.subText}>
+                        {cell.spotCount} spot{cell.spotCount === 1 ? '' : 's'} • {cell.bookings30d}{' '}
+                        bookings (30d)
+                      </Text>
+                    </View>
+                    <View style={[styles.heatPill, { backgroundColor: heat.bg }]}>
+                      <Text style={[styles.heatText, { color: heat.text }]}>
+                        {cell.heatLevel} ({cell.demandScore})
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={styles.barTrack}>
+                    <View
+                      style={[
+                        styles.barFill,
+                        { width: `${Math.max(8, cell.demandScore)}%`, backgroundColor: heat.text },
+                      ]}
+                    />
+                  </View>
+                  {cell.avgHourlyPrice ? (
+                    <Text style={styles.metaText}>
+                      Avg hourly rate: {formatINR(cell.avgHourlyPrice)}/hr
+                    </Text>
+                  ) : null}
+                </GradientCard>
+              );
+            })
+          )}
+        </ScrollView>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  flex: { flex: 1 },
+  safeArea: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: Spacing.base,
+    paddingTop: Spacing.lg,
+    paddingBottom: Spacing.md,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: Radii.md,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderWidth: 1,
+    borderColor: Palette.glassBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
+  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
+  heroCard: {
+    borderRadius: Radii.xl,
+    padding: Spacing.lg,
+    gap: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(16, 185, 129, 0.25)',
+  },
+  heroLabel: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
+  heroValue: { color: Palette.white, fontSize: 32, fontWeight: FontWeights.extrabold },
+  statsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
+  statBox: { flex: 1, alignItems: 'center' },
+  statNum: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
+  statLbl: { color: Palette.slate300, fontSize: 11 },
+  statDivider: { width: 1, height: 28, backgroundColor: 'rgba(255, 255, 255, 0.14)' },
+  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  hostBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: Radii.full,
+    backgroundColor: 'rgba(245, 158, 11, 0.14)',
+  },
+  hostBadgeText: { color: Palette.amber400, fontSize: 10, fontWeight: FontWeights.bold },
+  sectionTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold, marginTop: 4 },
+  card: { padding: Spacing.base, gap: 6 },
+  cardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, flex: 1 },
+  earnText: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
+  subText: { color: Palette.slate400, fontSize: 11 },
+  metaText: { color: Palette.slate300, fontSize: 11 },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  inlineRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  ratingText: { color: Palette.amber400, fontSize: 11, fontWeight: FontWeights.bold },
+  radiusRow: { flexDirection: 'row', gap: 8 },
+  radiusChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: Radii.full,
+    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    borderWidth: 1,
+    borderColor: Palette.slate700,
+  },
+  radiusChipActive: { backgroundColor: Palette.indigo600, borderColor: Palette.indigo400 },
+  radiusText: { color: Palette.slate400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  radiusTextActive: { color: Palette.white },
+  heatPill: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: Radii.full },
+  heatText: { fontSize: 10, fontWeight: FontWeights.bold },
+  barTrack: {
+    height: 6,
+    borderRadius: Radii.full,
+    backgroundColor: 'rgba(148, 163, 184, 0.16)',
+    overflow: 'hidden',
+    marginTop: 2,
+  },
+  barFill: { height: '100%', borderRadius: Radii.full },
+});
