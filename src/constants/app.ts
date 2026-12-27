@@ -23,6 +23,7 @@ export const STORAGE_KEYS = {
   DEVICE_ID: 'parkshare_device_id',
   LANGUAGE: 'parkshare_language',
   LAST_LOGIN_PHONE: 'parkshare_last_login_phone',
+  LAST_LOCATION: 'parkshare_last_location',
 } as const;
 
 export const ROLES = {

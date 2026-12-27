@@ -73,7 +73,7 @@ export default function AddSpotScreen() {
   const [tower, setTower] = useState('');
   const [spotNumber, setSpotNumber] = useState('');
   const [address, setAddress] = useState('');
-  const [city, setCity] = useState<string>(APP_CONFIG.DEFAULT_CITY);
+  const [city, setCity] = useState<string>('');
   const [pincode, setPincode] = useState('');
   const [lat, setLat] = useState<string>('');
   const [lng, setLng] = useState<string>('');
@@ -378,7 +378,7 @@ export default function AddSpotScreen() {
               <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
                 <AppTextInput
                   label="Listing Title *"
-                  placeholder="e.g. Covered Spot near Sector 62 Metro"
+                  placeholder="e.g. Covered Spot near Metro Station"
                   value={title}
                   onChangeText={setTitle}
                 />
@@ -408,7 +408,7 @@ export default function AddSpotScreen() {
                 </View>
                 <AppTextInput
                   label="Full Address *"
-                  placeholder="Sector 62, Noida, UP"
+                  placeholder="Society name, street, city"
                   value={address}
                   onChangeText={setAddress}
                 />
@@ -419,7 +419,7 @@ export default function AddSpotScreen() {
                   <View style={styles.flex}>
                     <AppTextInput
                       label="Pincode"
-                      placeholder="201309"
+                      placeholder="e.g. 160071"
                       keyboardType="number-pad"
                       maxLength={6}
                       value={pincode}

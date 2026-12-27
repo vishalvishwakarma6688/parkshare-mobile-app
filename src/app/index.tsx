@@ -59,7 +59,7 @@ export default function WelcomeScreen() {
             </LinearGradient>
             <View>
               <Text style={styles.brandName}>{APP_CONFIG.NAME}</Text>
-              <Text style={styles.cityTag}>Noida • Greater Noida • Delhi NCR</Text>
+              <Text style={styles.cityTag}>Verified Gated Parking Across India</Text>
             </View>
           </View>
 

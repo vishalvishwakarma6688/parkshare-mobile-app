@@ -81,6 +81,8 @@ export default function HomeScreen() {
   const activeMode = useAppStore((state) => state.activeMode);
   const setActiveMode = useAppStore((state) => state.setActiveMode);
   const userLocation = useAppStore((state) => state.userLocation);
+  const locationHydrated = useAppStore((state) => state.locationHydrated);
+  const hydrateLocation = useAppStore((state) => state.hydrateLocation);
   const setUserLocation = useAppStore((state) => state.setUserLocation);
   const searchFilters = useAppStore((state) => state.searchFilters);
   const setSearchFilters = useAppStore((state) => state.setSearchFilters);
@@ -88,32 +90,40 @@ export default function HomeScreen() {
   const gps = useCurrentLocation();
   const [refreshing, setRefreshing] = useState(false);
 
-  // Auto-resolve device GPS silently once so Home shows real nearby spots
+  // Hydrate last saved real GPS location immediately on launch
   useEffect(() => {
-    if (userLocation) return;
+    if (!locationHydrated) {
+      hydrateLocation();
+    }
+  }, [locationHydrated, hydrateLocation]);
+
+  // Always refresh device GPS silently once after hydration so location stays live
+  useEffect(() => {
+    if (!locationHydrated) return;
     let active = true;
     gps.fetchLocation().then((resolved) => {
       if (!active || !resolved) return;
       setUserLocation({
         lat: resolved.lat,
         lng: resolved.lng,
-        label: resolved.city || resolved.address || 'Current GPS',
+        label:
+          resolved.city ||
+          resolved.address ||
+          `${resolved.lat.toFixed(3)}, ${resolved.lng.toFixed(3)}`,
       });
     });
     return () => {
       active = false;
     };
-  }, [userLocation, gps.fetchLocation, setUserLocation]);
+  }, [locationHydrated, gps.fetchLocation, setUserLocation]);
 
-  const activeCoords = useMemo(
-    () =>
-      userLocation ?? {
-        lat: APP_CONFIG.DEFAULT_COORDS.lat,
-        lng: APP_CONFIG.DEFAULT_COORDS.lng,
-        label: `${APP_CONFIG.DEFAULT_CITY} • Sector 62`,
-      },
-    [userLocation]
-  );
+  const locationLabel = userLocation
+    ? userLocation.label
+    : gps.loading
+      ? 'Detecting location...'
+      : gps.error
+        ? 'Tap to enable GPS'
+        : 'Tap to set location';
 
   // Role-based access: SEEKER sees only Find Parking, HOST sees only Host Mode, BOTH sees both tabs
   const canSeek = user?.role !== 'HOST';
@@ -135,16 +145,16 @@ export default function HomeScreen() {
 
   const searchParams = useMemo(
     () => ({
-      lat: activeCoords.lat,
-      lng: activeCoords.lng,
+      lat: userLocation?.lat ?? 0,
+      lng: userLocation?.lng ?? 0,
       radius: searchFilters.radius,
       ...(searchFilters.type ? { type: searchFilters.type } : {}),
       ...(searchFilters.hasEv ? { hasEv: true } : {}),
     }),
-    [activeCoords, searchFilters]
+    [userLocation, searchFilters]
   );
 
-  const spotsQuery = useSearchSpots(searchParams, effectiveMode === 'SEEKER');
+  const spotsQuery = useSearchSpots(searchParams, effectiveMode === 'SEEKER' && Boolean(userLocation));
   const hostDashboardQuery = useHostDashboard();
   const mySpotsQuery = useMySpots();
   const notificationsQuery = useNotifications(true);
@@ -281,8 +291,8 @@ export default function HomeScreen() {
       <SafeAreaView style={styles.safeArea}>
         {/* Header */}
         <View style={styles.header}>
-          <View style={styles.flex}>
-            <Text style={styles.greeting}>
+          <View style={styles.headerLeft}>
+            <Text style={styles.greeting} numberOfLines={1} ellipsizeMode="tail">
               Hi, {user?.name?.split(' ')[0] ?? 'there'} 👋
             </Text>
             <Pressable
@@ -303,8 +313,8 @@ export default function HomeScreen() {
                 size={13}
                 color={Palette.emerald400}
               />
-              <Text style={styles.locationText} numberOfLines={1}>
-                {gps.loading ? 'Locating...' : activeCoords.label}
+              <Text style={styles.locationText} numberOfLines={1} ellipsizeMode="tail">
+                {locationLabel}
               </Text>
             </Pressable>
           </View>
@@ -455,7 +465,40 @@ export default function HomeScreen() {
                 </Text>
               </View>
 
-              {spotsQuery.isLoading ? (
+              {!userLocation ? (
+                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+                  <View style={styles.emptyIconCircle}>
+                    <Ionicons name="locate-outline" size={30} color={Palette.cyan400} />
+                  </View>
+                  <Text style={styles.emptyTitle}>
+                    {gps.loading ? 'Detecting your location...' : 'Enable GPS for nearby spots'}
+                  </Text>
+                  <Text style={styles.emptySubtitle}>
+                    Allow location access so we can show real parking bays right around you, or
+                    search any city manually.
+                  </Text>
+                  <GradientButton
+                    title={gps.loading ? 'Locating...' : 'Use My Current Location'}
+                    loading={gps.loading}
+                    onPress={() => {
+                      gps.fetchLocation().then((resolved) => {
+                        if (resolved) {
+                          setUserLocation({
+                            lat: resolved.lat,
+                            lng: resolved.lng,
+                            label:
+                              resolved.city ||
+                              resolved.address ||
+                              `${resolved.lat.toFixed(3)}, ${resolved.lng.toFixed(3)}`,
+                          });
+                        }
+                      });
+                    }}
+                    colors={Gradients.brand}
+                    style={styles.emptyCta}
+                  />
+                </GradientCard>
+              ) : spotsQuery.isLoading ? (
                 <View style={styles.loadingWrap}>
                   <ActivityIndicator color={Palette.indigo400} size="large" />
                   <Text style={styles.loadingText}>Finding safe parking nearby...</Text>
@@ -606,9 +649,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 12,
     paddingHorizontal: Spacing.base,
     paddingTop: Spacing.lg,
     paddingBottom: Spacing.md,
+  },
+  headerLeft: {
+    flex: 1,
+    minWidth: 0,
   },
   greeting: {
     color: Palette.white,
@@ -621,8 +669,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     marginTop: 2,
+    maxWidth: '100%',
   },
   locationText: {
+    flexShrink: 1,
     color: Palette.slate300,
     fontSize: FontSizes.xs,
     fontWeight: FontWeights.medium,
@@ -630,6 +680,7 @@ const styles = StyleSheet.create({
   headerActions: {
     flexDirection: 'row',
     gap: 10,
+    flexShrink: 0,
   },
   iconActionBtn: {
     width: 42,

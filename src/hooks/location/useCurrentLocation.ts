@@ -21,13 +21,28 @@ export const useCurrentLocation = () => {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
-        setError('Location permission denied. Please allow location access in settings.');
+        setError('Location permission denied. Tap to enable location access.');
         return null;
       }
 
-      const position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
+      // Check last known position first for an instant fix on Android/iOS indoors
+      let position = await Location.getLastKnownPositionAsync({
+        maxAge: 5 * 60 * 1000,
+      }).catch(() => null);
+
+      try {
+        const fresh = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        position = fresh;
+      } catch {
+        // Keep last known position if fresh GPS fix timed out
+      }
+
+      if (!position) {
+        setError('Unable to fetch GPS location. Make sure Location/GPS is turned on.');
+        return null;
+      }
 
       const lat = Number(position.coords.latitude.toFixed(6));
       const lng = Number(position.coords.longitude.toFixed(6));
@@ -42,9 +57,13 @@ export const useCurrentLocation = () => {
           const parts = [place.name, place.street, place.district, place.subregion].filter(
             (part): part is string => Boolean(part && part.trim())
           );
-          // Deduplicate adjacent labels (Android often repeats name & street)
           address = Array.from(new Set(parts)).join(', ');
-          city = place.city || place.subregion || undefined;
+          const cityPart = place.city || place.subregion || place.region || undefined;
+          const areaPart = place.district || place.name || undefined;
+          city =
+            cityPart && areaPart && areaPart.toLowerCase() !== cityPart.toLowerCase()
+              ? `${cityPart} • ${areaPart}`
+              : cityPart || areaPart;
           pincode = place.postalCode && /^\d{6}$/.test(place.postalCode) ? place.postalCode : undefined;
         }
       } catch {

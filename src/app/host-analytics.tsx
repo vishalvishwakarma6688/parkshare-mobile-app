@@ -74,22 +74,20 @@ export default function HostAnalyticsScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   const center = useMemo(
-    () =>
-      userLocation ?? {
-        lat: APP_CONFIG.DEFAULT_COORDS.lat,
-        lng: APP_CONFIG.DEFAULT_COORDS.lng,
-        label: `${APP_CONFIG.DEFAULT_CITY} • Sector 62`,
-      },
+    () => userLocation,
     [userLocation]
   );
 
   const analyticsQuery = useHostAnalytics();
-  const heatmapQuery = useDemandHeatmap({
-    lat: center.lat,
-    lng: center.lng,
-    radius,
-    gridSizeKm: 2,
-  });
+  const heatmapQuery = useDemandHeatmap(
+    {
+      lat: center?.lat ?? 0,
+      lng: center?.lng ?? 0,
+      radius,
+      gridSizeKm: 2,
+    },
+    Boolean(center)
+  );
 
   const analytics = analyticsQuery.data?.data as HostAnalyticsPayload | undefined;
   const heatmap = heatmapQuery.data?.data as HeatmapPayload | undefined;
@@ -219,7 +217,7 @@ export default function HostAnalyticsScreen() {
           <View style={styles.rowBetween}>
             <Text style={styles.sectionTitle}>Area Demand Heatmap</Text>
             <Text style={styles.subText} numberOfLines={1}>
-              {center.label}
+              {center ? center.label : 'GPS location not set'}
             </Text>
           </View>
 
@@ -236,7 +234,13 @@ export default function HostAnalyticsScreen() {
             ))}
           </View>
 
-          {heatmapQuery.isLoading ? (
+          {!center ? (
+            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <Text style={styles.subText}>
+                Enable GPS on Home or Search to see demand scores around your real location.
+              </Text>
+            </GradientCard>
+          ) : heatmapQuery.isLoading ? (
             <ActivityIndicator color={Palette.cyan400} />
           ) : !heatmap?.cells || heatmap.cells.length === 0 ? (
             <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>

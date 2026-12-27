@@ -98,11 +98,11 @@ export default function SearchScreen() {
   const activeCoords = useMemo(
     () =>
       userLocation ?? {
-        lat: APP_CONFIG.DEFAULT_COORDS.lat,
-        lng: APP_CONFIG.DEFAULT_COORDS.lng,
-        label: `${APP_CONFIG.DEFAULT_CITY} • Sector 62`,
+        lat: 20.5937,
+        lng: 78.9629,
+        label: gps.loading ? 'Detecting location...' : 'All Cities',
       },
-    [userLocation]
+    [userLocation, gps.loading]
   );
 
   const queryParams = useMemo(
@@ -110,13 +110,13 @@ export default function SearchScreen() {
       lat: activeCoords.lat,
       lng: activeCoords.lng,
       radius: searchFilters.radius,
-      ...(debouncedKeyword ? { q: debouncedKeyword } : {}),
+      ...(debouncedKeyword ? { q: debouncedKeyword } : !userLocation ? { q: 'a' } : {}),
       ...(searchFilters.type ? { type: searchFilters.type } : {}),
       ...(searchFilters.vehicleSize ? { vehicleSize: searchFilters.vehicleSize } : {}),
       ...(searchFilters.hasEv ? { hasEv: true } : {}),
       ...(searchFilters.maxHourlyPrice ? { maxHourlyPrice: searchFilters.maxHourlyPrice } : {}),
     }),
-    [activeCoords, searchFilters, debouncedKeyword]
+    [activeCoords, searchFilters, debouncedKeyword, userLocation]
   );
 
   const spotsQuery = useSearchSpots(queryParams, true);
@@ -298,7 +298,11 @@ export default function SearchScreen() {
             <Text style={styles.locText} numberOfLines={1}>
               {debouncedKeyword
                 ? `All cities matching "${debouncedKeyword}"`
-                : `${activeCoords.label} • ${searchFilters.radius} km`}
+                : userLocation
+                  ? `${userLocation.label} • ${searchFilters.radius} km`
+                  : gps.loading
+                    ? 'Detecting your GPS location...'
+                    : 'All Cities • Tap Use My GPS for nearby'}
             </Text>
           </View>
           <Pressable onPress={handleUseGps} disabled={gps.loading} style={styles.gpsChip}>
