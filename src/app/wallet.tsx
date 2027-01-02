@@ -26,7 +26,7 @@ import {
   ROUTES,
   Spacing,
 } from '@/constants';
-import { usePublicConfig, useRequestPayout, useWallet } from '@/hooks';
+import { useMyPoints, usePublicConfig, useRequestPayout, useWallet } from '@/hooks';
 import type { Payout } from '@/types';
 import { formatDateTime, formatINR, getErrorMessage } from '@/utils';
 
@@ -43,8 +43,10 @@ const PRESET_AMOUNTS = [200, 500, 1000];
 
 export default function WalletScreen() {
   const walletQuery = useWallet();
+  const pointsQuery = useMyPoints();
   const configQuery = usePublicConfig();
   const payoutMutation = useRequestPayout();
+  const pointsData = pointsQuery.data?.data;
 
   const [amountText, setAmountText] = useState('');
   const [destination, setDestination] = useState('');
@@ -72,7 +74,7 @@ export default function WalletScreen() {
   const handleRefresh = async () => {
     setRefreshing(true);
     try {
-      await walletQuery.refetch();
+      await Promise.all([walletQuery.refetch(), pointsQuery.refetch()]);
     } finally {
       setRefreshing(false);
     }
@@ -172,6 +174,68 @@ export default function WalletScreen() {
                 </Text>
               </View>
             </LinearGradient>
+
+            {/* ParkCoins Loyalty Points Card */}
+            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.formCard}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Ionicons name="sparkles" size={18} color={Palette.amber400} />
+                  <Text style={styles.sectionTitle}>ParkCoins Rewards</Text>
+                </View>
+                <Text style={{ color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold }}>
+                  ≈ {formatINR(pointsData?.inrValue ?? 0)}
+                </Text>
+              </View>
+
+              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+                <Text style={{ color: Palette.amber400, fontSize: 28, fontWeight: FontWeights.extrabold }}>
+                  {pointsData?.balance ?? 0}
+                </Text>
+                <Text style={{ color: Palette.slate400, fontSize: FontSizes.xs }}>ParkCoins</Text>
+              </View>
+
+              <Text style={{ color: Palette.slate400, fontSize: 11, lineHeight: 16 }}>
+                Earn {pointsData?.config.earnPercent ?? 5}% back on completed bookings &amp;{' '}
+                {pointsData?.config.reviewBonus ?? 25} bonus coins per review.{' '}
+                {pointsData?.config.pointsPerRupee ?? 10} coins = ₹1 (up to{' '}
+                {pointsData?.config.maxRedeemPercent ?? 25}% off).
+              </Text>
+
+              {pointsData?.transactions && pointsData.transactions.length > 0 ? (
+                <View style={{ gap: 6, marginTop: 4 }}>
+                  {pointsData.transactions.slice(0, 5).map((txn) => (
+                    <View
+                      key={txn.id}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 8,
+                        paddingTop: 8,
+                        borderTopWidth: 1,
+                        borderTopColor: 'rgba(148, 163, 184, 0.14)',
+                      }}>
+                      <View style={styles.flex}>
+                        <Text style={{ color: Palette.slate200, fontSize: 12, fontWeight: FontWeights.semibold }} numberOfLines={1}>
+                          {txn.description}
+                        </Text>
+                        <Text style={{ color: Palette.slate500, fontSize: 10 }}>
+                          {formatDateTime(txn.createdAt)}
+                        </Text>
+                      </View>
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: FontWeights.extrabold,
+                          color: txn.points >= 0 ? Palette.emerald400 : Palette.rose500,
+                        }}>
+                        {txn.points >= 0 ? `+${txn.points}` : txn.points}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+            </GradientCard>
 
             {/* Request Withdrawal Form */}
             <GradientCard colors={['#151C2F', '#0F172A']} style={styles.formCard}>

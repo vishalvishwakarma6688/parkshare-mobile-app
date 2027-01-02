@@ -9,5 +9,7 @@ export * from './uploads/uploads.api';
 export * from './passes/passes.api';
 export * from './waitlist/waitlist.api';
 export * from './referrals/referrals.api';
+export * from './coupons/coupons.api';
+export * from './points/points.api';
 export * from './support/support.api';
 export * from './content/content.api';

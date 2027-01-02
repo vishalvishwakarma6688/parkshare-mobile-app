@@ -1,8 +1,10 @@
 /**
- * Configure EXPO_PUBLIC_API_URL in .env for physical devices (use LAN IP instead of localhost).
- * Currently defaulting to local dev machine LAN IP: 10.24.35.26
+ * Development defaults to local LAN IP (10.24.35.26:5000) for physical devices.
+ * Production builds automatically use the live Render backend unless overridden by env vars.
  */
-const DEFAULT_HOST = 'http://10.24.35.26:5000';
+const DEV_HOST = 'http://10.24.35.26:5000';
+const PROD_HOST = 'https://parkshare-backend-emd8.onrender.com';
+const DEFAULT_HOST = __DEV__ ? DEV_HOST : PROD_HOST;
 
 export const APP_CONFIG = {
   NAME: 'ParkShare',

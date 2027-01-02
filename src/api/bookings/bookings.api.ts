@@ -3,12 +3,27 @@ import type { ApiResponse, Booking, BookingType, ChatMessage, PaginatedResponse 
 import { apiClient } from '../client';
 
 export const bookingsApi = {
-  quote: async (payload: { spotId: string; bookingType: BookingType; startTime: string; endTime: string }) => {
+  quote: async (payload: {
+    spotId: string;
+    bookingType: BookingType;
+    startTime: string;
+    endTime: string;
+    couponCode?: string;
+    usePoints?: boolean;
+  }) => {
     const res = await apiClient.post<ApiResponse<Record<string, unknown>>>(API_ENDPOINTS.BOOKINGS.QUOTE, payload);
     return res.data;
   },
 
-  create: async (payload: { spotId: string; vehicleId: string; bookingType: BookingType; startTime: string; endTime: string }) => {
+  create: async (payload: {
+    spotId: string;
+    vehicleId: string;
+    bookingType: BookingType;
+    startTime: string;
+    endTime: string;
+    couponCode?: string;
+    usePoints?: boolean;
+  }) => {
     const res = await apiClient.post<ApiResponse<Booking>>(API_ENDPOINTS.BOOKINGS.BASE, payload);
     return res.data;
   },

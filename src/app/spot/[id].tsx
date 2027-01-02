@@ -10,7 +10,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -26,8 +28,11 @@ import {
   Spacing,
 } from '@/constants';
 import {
+  useActiveCoupons,
   useBookingQuote,
   useCreateBooking,
+  useCreatePass,
+  useMyPoints,
   useSpotDetail,
   useSpotReviews,
   useVehicles,
@@ -61,6 +66,9 @@ interface QuoteBreakdown {
   serviceFee: number;
   gstAmount: number;
   depositAmount: number;
+  discountAmount?: number;
+  pointsUsed?: number;
+  pointsDiscount?: number;
   totalAmount: number;
 }
 
@@ -73,12 +81,23 @@ export default function SpotDetailScreen() {
   const [bookingType, setBookingType] = useState<BookingType>(BOOKING_TYPES.HOURLY);
   const [durationHours, setDurationHours] = useState(2);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>('');
+  const [asMonthlyPass, setAsMonthlyPass] = useState(true);
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCouponCode, setAppliedCouponCode] = useState<string | null>(null);
+  const [couponMessage, setCouponMessage] = useState<string | null>(null);
+  const [couponError, setCouponError] = useState<string | null>(null);
+  const [usePoints, setUsePoints] = useState(false);
 
   const spotQuery = useSpotDetail(spotId);
   const reviewsQuery = useSpotReviews(spotId);
   const vehiclesQuery = useVehicles();
+  const activeCouponsQuery = useActiveCoupons();
+  const pointsQuery = useMyPoints();
   const quoteMutation = useBookingQuote();
   const createBookingMutation = useCreateBooking();
+  const createPassMutation = useCreatePass();
+  const activeCoupons = activeCouponsQuery.data?.data ?? [];
+  const pointsData = pointsQuery.data?.data;
 
   const spot = spotQuery.data?.data as SpotWithExtras | undefined;
   const reviews = (reviewsQuery.data?.data ?? []) as Array<{
@@ -106,17 +125,39 @@ export default function SpotDetailScreen() {
     };
   }, [durationHours]);
 
-  // Fetch live backend quote whenever spot, booking type, or duration changes
+  // Fetch live backend quote whenever spot, booking type, duration, coupon, or points changes
   useEffect(() => {
     if (!spot?.id || spot.status !== 'ACTIVE') return;
-    quoteMutation.mutate({
-      spotId: spot.id,
-      bookingType,
-      startTime: timeWindow.startTime,
-      endTime: timeWindow.endTime,
-    });
+    quoteMutation.mutate(
+      {
+        spotId: spot.id,
+        bookingType,
+        startTime: timeWindow.startTime,
+        endTime: timeWindow.endTime,
+        ...(appliedCouponCode ? { couponCode: appliedCouponCode } : {}),
+        usePoints,
+      },
+      {
+        onSuccess: (res) => {
+          const applied = (res.data as { appliedCoupon?: { code: string; discountAmount: number } | null })?.appliedCoupon;
+          if (applied) {
+            setCouponError(null);
+            setCouponMessage(`Applied ${applied.code}: saved ${formatINR(applied.discountAmount)}`);
+          } else {
+            setCouponMessage(null);
+          }
+        },
+        onError: (err) => {
+          if (appliedCouponCode) {
+            setCouponMessage(null);
+            setCouponError(getErrorMessage(err));
+            setAppliedCouponCode(null);
+          }
+        },
+      }
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spot?.id, spot?.status, bookingType, timeWindow.startTime, timeWindow.endTime]);
+  }, [spot?.id, spot?.status, bookingType, timeWindow.startTime, timeWindow.endTime, appliedCouponCode, usePoints]);
 
   const handleSelectType = (type: BookingType) => {
     setBookingType(type);
@@ -141,6 +182,33 @@ export default function SpotDetailScreen() {
       return;
     }
 
+    if (bookingType === BOOKING_TYPES.MONTHLY && asMonthlyPass) {
+      createPassMutation.mutate(
+        {
+          spotId: spot.id,
+          vehicleId: selectedVehicleId,
+          autoRenew: true,
+        },
+        {
+          onSuccess: (res) => {
+            const passCode = res.data?.pass?.passCode;
+            Alert.alert(
+              'Monthly Pass Activated! 🎉',
+              `Recurring pass ${passCode ?? ''} is now active with auto-renew enabled.`,
+              [
+                {
+                  text: 'Manage Passes',
+                  onPress: () => router.replace(ROUTES.PASSES_ALERTS as Href),
+                },
+              ]
+            );
+          },
+          onError: (err) => Alert.alert('Could Not Start Pass', getErrorMessage(err)),
+        }
+      );
+      return;
+    }
+
     createBookingMutation.mutate(
       {
         spotId: spot.id,
@@ -148,6 +216,8 @@ export default function SpotDetailScreen() {
         bookingType,
         startTime: timeWindow.startTime,
         endTime: timeWindow.endTime,
+        ...(appliedCouponCode ? { couponCode: appliedCouponCode } : {}),
+        usePoints,
       },
       {
         onSuccess: (res) => {
@@ -389,6 +459,35 @@ export default function SpotDetailScreen() {
                 })}
               </View>
 
+              {bookingType === BOOKING_TYPES.MONTHLY ? (
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: 12,
+                    borderRadius: Radii.md,
+                    borderWidth: 1,
+                    borderColor: 'rgba(16, 185, 129, 0.28)',
+                    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                  }}>
+                  <View style={styles.flex}>
+                    <Text style={{ color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold }}>
+                      Recurring Monthly Pass
+                    </Text>
+                    <Text style={{ color: Palette.slate300, fontSize: 11, marginTop: 2 }}>
+                      Auto-renews every 30 days. Cancel anytime in Passes.
+                    </Text>
+                  </View>
+                  <Switch
+                    value={asMonthlyPass}
+                    onValueChange={setAsMonthlyPass}
+                    trackColor={{ false: Palette.slate700, true: Palette.emerald600 }}
+                    thumbColor={Palette.white}
+                  />
+                </View>
+              ) : null}
+
               <Text style={styles.subLabel}>Select Vehicle</Text>
               {vehicles.length === 0 ? (
                 <Text style={styles.warnText}>
@@ -417,6 +516,115 @@ export default function SpotDetailScreen() {
                 </View>
               )}
 
+              {/* Promo Coupon Section */}
+              <View style={styles.couponBox}>
+                <View style={styles.couponInputRow}>
+                  <Ionicons name="pricetag-outline" size={16} color={Palette.emerald400} />
+                  <TextInput
+                    value={couponInput}
+                    onChangeText={(t) => {
+                      setCouponInput(t.toUpperCase());
+                      if (couponError) setCouponError(null);
+                    }}
+                    placeholder="Enter promo code"
+                    placeholderTextColor={Palette.slate500}
+                    autoCapitalize="characters"
+                    style={styles.couponInput}
+                  />
+                  {appliedCouponCode ? (
+                    <Pressable
+                      onPress={() => {
+                        setAppliedCouponCode(null);
+                        setCouponInput('');
+                        setCouponMessage(null);
+                        setCouponError(null);
+                      }}
+                      style={styles.couponRemoveBtn}>
+                      <Text style={styles.couponRemoveText}>Remove</Text>
+                    </Pressable>
+                  ) : (
+                    <Pressable
+                      onPress={() => {
+                        const code = couponInput.trim().toUpperCase();
+                        if (!code) return;
+                        setCouponMessage(null);
+                        setCouponError(null);
+                        setAppliedCouponCode(code);
+                      }}
+                      style={styles.couponApplyBtn}>
+                      <Text style={styles.couponApplyText}>Apply</Text>
+                    </Pressable>
+                  )}
+                </View>
+
+                {couponMessage ? (
+                  <Text style={[styles.couponMsg, { color: Palette.emerald400 }]}>
+                    {couponMessage}
+                  </Text>
+                ) : couponError ? (
+                  <Text style={[styles.couponMsg, { color: Palette.rose500 }]}>
+                    {couponError}
+                  </Text>
+                ) : null}
+
+                {activeCoupons.length > 0 && !appliedCouponCode ? (
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ gap: 6 }}>
+                    {activeCoupons.map((c) => (
+                      <Pressable
+                        key={c.id}
+                        onPress={() => {
+                          setCouponInput(c.code);
+                          setCouponMessage(null);
+                          setCouponError(null);
+                          setAppliedCouponCode(c.code);
+                        }}
+                        style={styles.offerChip}>
+                        <Text style={styles.offerChipCode}>{c.code}</Text>
+                        <Text style={styles.offerChipLabel}>
+                          {c.discountType === 'PERCENT'
+                            ? `${c.discountValue}% off`
+                            : `${formatINR(c.discountValue)} off`}
+                        </Text>
+                      </Pressable>
+                    ))}
+                  </ScrollView>
+                ) : null}
+              </View>
+
+              {/* ParkCoins Redemption Toggle */}
+              {pointsData && pointsData.balance > 0 ? (
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: 10,
+                    borderRadius: Radii.md,
+                    borderWidth: 1,
+                    borderColor: 'rgba(245, 158, 11, 0.3)',
+                    backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                  }}>
+                  <Ionicons name="sparkles" size={16} color={Palette.amber400} />
+                  <View style={styles.flex}>
+                    <Text style={{ color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold }}>
+                      Use ParkCoins ({pointsData.balance} available)
+                    </Text>
+                    <Text style={{ color: Palette.slate300, fontSize: 10.5 }}>
+                      Worth up to {formatINR(pointsData.inrValue)} (max {pointsData.config.maxRedeemPercent}% off base)
+                    </Text>
+                  </View>
+                  <Switch
+                    value={usePoints}
+                    onValueChange={setUsePoints}
+                    trackColor={{ false: Palette.slate700, true: Palette.amber400 }}
+                    thumbColor={Palette.white}
+                  />
+                </View>
+              ) : null}
+
               {/* Live Price Breakup */}
               {quoteMutation.isPending ? (
                 <ActivityIndicator color={Palette.indigo400} style={{ marginVertical: 8 }} />
@@ -438,6 +646,26 @@ export default function SpotDetailScreen() {
                     <View style={styles.breakRow}>
                       <Text style={styles.breakLabel}>Refundable Deposit</Text>
                       <Text style={styles.breakVal}>{formatINR(breakdown.depositAmount)}</Text>
+                    </View>
+                  ) : null}
+                  {breakdown.discountAmount && breakdown.discountAmount > 0 ? (
+                    <View style={styles.breakRow}>
+                      <Text style={[styles.breakLabel, { color: Palette.emerald400 }]}>
+                        Promo Discount{appliedCouponCode ? ` (${appliedCouponCode})` : ''}
+                      </Text>
+                      <Text style={[styles.breakVal, { color: Palette.emerald400 }]}>
+                        -{formatINR(breakdown.discountAmount)}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {breakdown.pointsDiscount && breakdown.pointsDiscount > 0 ? (
+                    <View style={styles.breakRow}>
+                      <Text style={[styles.breakLabel, { color: Palette.amber400 }]}>
+                        ParkCoins ({breakdown.pointsUsed ?? 0} pts)
+                      </Text>
+                      <Text style={[styles.breakVal, { color: Palette.amber400 }]}>
+                        -{formatINR(breakdown.pointsDiscount)}
+                      </Text>
                     </View>
                   ) : null}
                   <View style={styles.breakDivider} />
@@ -493,9 +721,15 @@ export default function SpotDetailScreen() {
             <Text style={styles.bottomPriceSub}>Total incl. fees</Text>
           </View>
           <GradientButton
-            title={spot.instantBook ? 'Book Now' : 'Request to Book'}
+            title={
+              bookingType === BOOKING_TYPES.MONTHLY && asMonthlyPass
+                ? 'Start Monthly Pass'
+                : spot.instantBook
+                  ? 'Book Now'
+                  : 'Request to Book'
+            }
             colors={Gradients.emerald}
-            loading={createBookingMutation.isPending}
+            loading={createBookingMutation.isPending || createPassMutation.isPending}
             onPress={handleBookNow}
             style={styles.bookBtn}
           />
@@ -710,4 +944,56 @@ const styles = StyleSheet.create({
   bottomPrice: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
   bottomPriceSub: { color: Palette.slate400, fontSize: 10 },
   bookBtn: { flex: 1 },
+  couponBox: { gap: 8, marginTop: 4 },
+  couponInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    height: 44,
+    paddingLeft: 12,
+    paddingRight: 6,
+    borderRadius: Radii.md,
+    borderWidth: 1,
+    borderColor: Palette.slate700,
+    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+  },
+  couponInput: {
+    flex: 1,
+    color: Palette.white,
+    fontSize: FontSizes.xs,
+    fontWeight: FontWeights.bold,
+    letterSpacing: 0.6,
+  },
+  couponApplyBtn: {
+    paddingHorizontal: 14,
+    height: 32,
+    borderRadius: Radii.sm,
+    backgroundColor: Palette.emerald600,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  couponApplyText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  couponRemoveBtn: {
+    paddingHorizontal: 12,
+    height: 32,
+    borderRadius: Radii.sm,
+    backgroundColor: 'rgba(244, 63, 94, 0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  couponRemoveText: { color: Palette.rose500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  couponMsg: { fontSize: 11, fontWeight: FontWeights.semibold },
+  offerChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: Radii.full,
+    borderWidth: 1,
+    borderColor: 'rgba(16, 185, 129, 0.35)',
+    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+  },
+  offerChipCode: { color: Palette.emerald400, fontSize: 10.5, fontWeight: FontWeights.extrabold },
+  offerChipLabel: { color: Palette.slate300, fontSize: 10.5 },
 });

@@ -9,6 +9,7 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   View,
 } from 'react-native';
@@ -29,6 +30,7 @@ import {
   useMyDisputes,
   useMyPasses,
   useMyWaitlist,
+  useUpdatePass,
 } from '@/hooks';
 import type { MonthlyPass, WaitlistEntry } from '@/types';
 import { formatDateTime, formatINR, getErrorMessage } from '@/utils';
@@ -48,6 +50,7 @@ export default function PassesAlertsScreen() {
   const disputesQuery = useMyDisputes();
 
   const cancelPass = useCancelPass();
+  const updatePass = useUpdatePass();
   const deleteWaitlist = useDeleteWaitlist();
 
   const passes: MonthlyPass[] = passesQuery.data?.data ?? [];
@@ -194,9 +197,27 @@ export default function PassesAlertsScreen() {
                   </Text>
                   <View style={styles.rowBetween}>
                     <Text style={styles.priceText}>{formatINR(pass.monthlyAmount)}/mo</Text>
-                    <Text style={styles.subText}>
-                      Auto-renew: {pass.autoRenew ? 'ON' : 'OFF'}
-                    </Text>
+                    {pass.status === 'ACTIVE' ? (
+                      <View style={styles.inlineRow}>
+                        <Text style={styles.subText}>Auto-renew</Text>
+                        <Switch
+                          value={Boolean(pass.autoRenew)}
+                          disabled={updatePass.isPending}
+                          onValueChange={(nextVal) =>
+                            updatePass.mutate(
+                              { id: pass.id, payload: { autoRenew: nextVal } },
+                              { onError: (err) => Alert.alert('Update Failed', getErrorMessage(err)) }
+                            )
+                          }
+                          trackColor={{ false: Palette.slate700, true: Palette.emerald600 }}
+                          thumbColor={Palette.white}
+                        />
+                      </View>
+                    ) : (
+                      <Text style={styles.subText}>
+                        Auto-renew: {pass.autoRenew ? 'ON' : 'OFF'}
+                      </Text>
+                    )}
                   </View>
                   {pass.status === 'ACTIVE' ? (
                     <Pressable

@@ -51,6 +51,12 @@ export const QUERY_KEYS = {
     ME: ['referrals', 'me'] as const,
     BADGES: (hostId: string) => ['referrals', 'badges', hostId] as const,
   },
+  COUPONS: {
+    ACTIVE: ['coupons', 'active'] as const,
+  },
+  POINTS: {
+    ME: ['points', 'me'] as const,
+  },
   SUPPORT: {
     TICKETS: ['support', 'tickets'] as const,
     DETAIL: (id: string) => ['support', 'tickets', id] as const,

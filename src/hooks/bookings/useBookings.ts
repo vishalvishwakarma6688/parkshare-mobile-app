@@ -5,8 +5,14 @@ import type { BookingType } from '@/types';
 
 export const useBookingQuote = () =>
   useMutation({
-    mutationFn: (payload: { spotId: string; bookingType: BookingType; startTime: string; endTime: string }) =>
-      bookingsApi.quote(payload),
+    mutationFn: (payload: {
+      spotId: string;
+      bookingType: BookingType;
+      startTime: string;
+      endTime: string;
+      couponCode?: string;
+      usePoints?: boolean;
+    }) => bookingsApi.quote(payload),
   });
 
 export const useBookings = (as: 'seeker' | 'host' = 'seeker', status?: string) =>

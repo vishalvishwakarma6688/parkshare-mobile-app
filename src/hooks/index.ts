@@ -7,6 +7,8 @@ export * from './notifications/useNotifications';
 export * from './passes/usePasses';
 export * from './waitlist/useWaitlist';
 export * from './referrals/useReferrals';
+export * from './coupons/useCoupons';
+export * from './points/usePoints';
 export * from './support/useSupport';
 export * from './content/useContent';
 export * from './location/useCurrentLocation';

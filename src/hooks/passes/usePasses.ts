@@ -28,3 +28,14 @@ export const useCancelPass = () => {
     },
   });
 };
+
+export const useUpdatePass = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, payload }: { id: string; payload: { autoRenew?: boolean; status?: 'ACTIVE' | 'PAUSED' } }) =>
+      passesApi.update(id, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PASSES.MINE });
+    },
+  });
+};

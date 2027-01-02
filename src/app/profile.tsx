@@ -8,6 +8,7 @@ import {
   Keyboard,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
@@ -280,6 +281,19 @@ export default function ProfileScreen() {
                 <Text style={styles.refLbl}>Earned</Text>
               </View>
             </View>
+
+            {referralData?.referralCode ? (
+              <GradientButton
+                title="Share Invite Code"
+                colors={Gradients.emerald}
+                leftIcon={<Ionicons name="share-social-outline" size={16} color={Palette.white} />}
+                onPress={() => {
+                  Share.share({
+                    message: `Park smarter with ParkShare! Use my referral code ${referralData.referralCode} when signing up to unlock rewards.`,
+                  }).catch(() => undefined);
+                }}
+              />
+            ) : null}
           </GradientCard>
 
           {/* FAQs Accordion */}

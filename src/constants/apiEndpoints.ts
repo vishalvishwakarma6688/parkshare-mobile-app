@@ -103,6 +103,15 @@ export const API_ENDPOINTS = {
     HOST_BADGES: (hostId: string) => `/referrals/badges/${hostId}`,
   },
 
+  COUPONS: {
+    ACTIVE: '/coupons/active',
+    VALIDATE: '/coupons/validate',
+  },
+
+  POINTS: {
+    ME: '/points/me',
+  },
+
   SUPPORT: {
     TICKETS: '/support/tickets',
     MINE: '/support/tickets/mine',

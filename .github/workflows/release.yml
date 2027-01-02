@@ -109,8 +109,8 @@ jobs:
 
       - name: Prebuild & Build Android APK & App Bundle (.aab)
         env:
-          EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL || vars.EXPO_PUBLIC_API_URL }}
-          EXPO_PUBLIC_WS_URL: ${{ secrets.EXPO_PUBLIC_WS_URL || vars.EXPO_PUBLIC_WS_URL }}
+          EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL || vars.EXPO_PUBLIC_API_URL || 'https://parkshare-backend-emd8.onrender.com/api/v1' }}
+          EXPO_PUBLIC_WS_URL: ${{ secrets.EXPO_PUBLIC_WS_URL || vars.EXPO_PUBLIC_WS_URL || 'https://parkshare-backend-emd8.onrender.com' }}
           EXPO_UPDATE_CHANNEL: production
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           NODE_OPTIONS: "--max-old-space-size=2048"
@@ -154,8 +154,8 @@ jobs:
 
       - name: Build Web Export
         env:
-          EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL || vars.EXPO_PUBLIC_API_URL }}
-          EXPO_PUBLIC_WS_URL: ${{ secrets.EXPO_PUBLIC_WS_URL || vars.EXPO_PUBLIC_WS_URL }}
+          EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL || vars.EXPO_PUBLIC_API_URL || 'https://parkshare-backend-emd8.onrender.com/api/v1' }}
+          EXPO_PUBLIC_WS_URL: ${{ secrets.EXPO_PUBLIC_WS_URL || vars.EXPO_PUBLIC_WS_URL || 'https://parkshare-backend-emd8.onrender.com' }}
           NODE_OPTIONS: "--max-old-space-size=2048"
           CI: 1
         run: npx expo export --platform web || true
