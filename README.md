@@ -2,6 +2,12 @@
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
+## Live Deployments
+
+- **Public Web App:** https://parkshare-application.vercel.app/
+- **Admin Console:** https://parkshare-admin-web.vercel.app/login
+- **Backend API Health:** https://parkshare-backend-emd8.onrender.com/api/v1/health
+
 ## Get started
 
 1. Install dependencies
