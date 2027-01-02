@@ -23,6 +23,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useCreateTicket,
@@ -144,7 +145,7 @@ export default function ProfileScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Profile &amp; Help</Text>
@@ -156,32 +157,30 @@ export default function ProfileScreen() {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
-          {/* User Hero Card */}
-          <LinearGradient
-            colors={['#312E81', '#1E1B4B']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.heroCard}>
+          {/* User Profile Card — Minimalist White Card matching admin-web */}
+          <GradientCard style={styles.heroCard}>
             <View style={styles.userRow}>
-              <LinearGradient colors={Gradients.brand} style={styles.avatar}>
+              <View style={styles.avatar}>
                 <Text style={styles.avatarText}>
                   {(profile?.name?.[0] ?? 'P').toUpperCase()}
                 </Text>
-              </LinearGradient>
+              </View>
               <View style={styles.flex}>
                 <Text style={styles.userName}>{profile?.name ?? 'ParkShare User'}</Text>
                 <Text style={styles.userPhone}>{profile?.phone ?? ''}</Text>
                 {profile?.email ? <Text style={styles.userEmail}>{profile.email}</Text> : null}
               </View>
               <View style={styles.trustPill}>
-                <Ionicons name="shield-checkmark" size={12} color={Palette.emerald400} />
+                <Ionicons name="shield-checkmark" size={12} color={Palette.spruce700} />
                 <Text style={styles.trustText}>
                   {(profile?.trustLevel ?? 'BASIC').replace('_', ' ')}
                 </Text>
               </View>
             </View>
 
-            {/* Quick Links — spacious 3×2 grid */}
+            <View style={styles.heroDivider} />
+
+            {/* Quick Links — minimalist 3×2 grid */}
             <View style={styles.quickRow}>
               {[
                 { label: 'Vehicles', icon: 'car-outline' as const, route: ROUTES.KYC_VEHICLES },
@@ -194,18 +193,18 @@ export default function ProfileScreen() {
                 <Pressable
                   key={item.label}
                   onPress={() => router.push(item.route as Href)}
-                  style={styles.quickLink}>
-                  <Ionicons name={item.icon} size={20} color={Palette.indigo100} />
+                  style={({ pressed }) => [styles.quickLink, pressed && styles.pressed]}>
+                  <Ionicons name={item.icon} size={20} color={Palette.spruce900} />
                   <Text style={styles.quickLinkText} numberOfLines={1}>
                     {item.label}
                   </Text>
                 </Pressable>
               ))}
             </View>
-          </LinearGradient>
+          </GradientCard>
 
           {/* Language Preference */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <View style={styles.rowBetween}>
               <View>
                 <Text style={styles.cardTitle}>App Language</Text>
@@ -231,7 +230,7 @@ export default function ProfileScreen() {
           </GradientCard>
 
           {/* Security & Account */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Pressable
               onPress={() => router.push(ROUTES.SECURITY as Href)}
               style={styles.rowBetween}>
@@ -247,7 +246,7 @@ export default function ProfileScreen() {
           </GradientCard>
 
           {/* Referrals Card */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <View style={styles.rowBetween}>
               <View style={styles.rowTitle}>
                 <Ionicons name="gift" size={18} color={Palette.amber400} />
@@ -297,7 +296,7 @@ export default function ProfileScreen() {
           </GradientCard>
 
           {/* FAQs Accordion */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Frequently Asked Questions</Text>
             {faqsQuery.isLoading ? (
               <ActivityIndicator color={Palette.indigo400} />
@@ -326,14 +325,14 @@ export default function ProfileScreen() {
 
           {/* Policies Summary */}
           {policies?.privacy ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               <Text style={styles.cardTitle}>Privacy &amp; Policies</Text>
               <Text style={styles.policyText}>{policies.privacy}</Text>
             </GradientCard>
           ) : null}
 
           {/* Support Ticket Form */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Contact Support</Text>
             <AppTextInput
               label="Subject"
@@ -410,52 +409,53 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   scrollContent: {
     paddingHorizontal: Spacing.base,
     paddingBottom: Spacing['2xl'],
     gap: Spacing.md,
   },
   heroCard: {
-    borderRadius: Radii['2xl'],
     padding: Spacing.base,
-    borderWidth: 1.5,
-    borderColor: Palette.indigo400,
     gap: Spacing.md,
-    overflow: 'hidden',
+  },
+  heroDivider: {
+    height: 1,
+    backgroundColor: Palette.border,
   },
   userRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar: {
-    width: 52,
-    height: 52,
+    width: 48,
+    height: 48,
     borderRadius: Radii.full,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
-  userName: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  userPhone: { color: Palette.indigo100, fontSize: FontSizes.xs },
-  userEmail: { color: Palette.slate300, fontSize: 11 },
+  avatarText: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  userName: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  userPhone: { color: Palette.inkSecondary, fontSize: FontSizes.xs, marginTop: 1 },
+  userEmail: { color: Palette.inkMuted, fontSize: 11, marginTop: 1 },
   trustPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
-  trustText: { color: Palette.emerald400, fontSize: 10, fontWeight: FontWeights.bold },
+  trustText: { color: Palette.spruce700, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   quickRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -469,101 +469,107 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 12,
     paddingHorizontal: 6,
-    borderRadius: Radii.lg,
-    backgroundColor: 'rgba(15, 23, 42, 0.55)',
+    borderRadius: Radii.md,
+    backgroundColor: Palette.surfaceSubtle,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
+    borderColor: Palette.border,
   },
-  quickLinkText: { color: Palette.indigo100, fontSize: 12, fontWeight: FontWeights.semibold },
+  quickLinkText: { color: Palette.ink, fontSize: 12, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
   card: { padding: Spacing.base, gap: 12 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   rowTitle: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  cardTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  cardSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  cardTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  cardSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   langPill: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+    backgroundColor: Palette.surfaceMuted,
+    borderWidth: 1,
+    borderColor: Palette.border,
     borderRadius: Radii.full,
     padding: 3,
     gap: 2,
   },
   langBtn: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: Radii.full },
-  langBtnActive: { backgroundColor: Palette.indigo600 },
-  langText: { color: Palette.slate400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  langBtnActive: { backgroundColor: Palette.spruce900 },
+  langText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   langTextActive: { color: Palette.white },
-  rewardTag: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  rewardTag: { color: Palette.spruce700, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   codeBox: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.lg,
+    backgroundColor: Palette.spruce50,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.spruceBorder,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  codeLabel: { color: Palette.slate400, fontSize: FontSizes.xs },
+  codeLabel: { color: Palette.inkSecondary, fontSize: FontSizes.xs },
   codeValue: {
-    color: Palette.amber400,
+    color: Palette.spruce900,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     letterSpacing: 1,
   },
   refStatsRow: { flexDirection: 'row', gap: 8 },
   refStat: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.55)',
+    backgroundColor: Palette.surfaceSubtle,
+    borderWidth: 1,
+    borderColor: Palette.border,
     borderRadius: Radii.md,
     paddingVertical: 8,
   },
-  refVal: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
-  refLbl: { color: Palette.slate400, fontSize: 10 },
+  refVal: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  refLbl: { color: Palette.inkMuted, fontSize: 10 },
   faqItem: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.06)',
+    borderTopColor: Palette.border,
     paddingTop: 10,
     gap: 6,
   },
-  faqQ: { flex: 1, color: Palette.slate200, fontSize: FontSizes.sm, fontWeight: FontWeights.semibold },
-  faqA: { color: Palette.slate400, fontSize: FontSizes.xs, lineHeight: 18 },
-  policyText: { color: Palette.slate300, fontSize: FontSizes.xs, lineHeight: 18 },
-  errText: { color: Palette.rose500, fontSize: FontSizes.xs },
-  ticketList: { borderTopWidth: 1, borderTopColor: 'rgba(255, 255, 255, 0.06)', paddingTop: 10, gap: 6 },
+  faqQ: { flex: 1, color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  faqA: { color: Palette.inkSecondary, fontSize: FontSizes.xs, lineHeight: 18 },
+  policyText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, lineHeight: 18 },
+  errText: { color: Palette.red500, fontSize: FontSizes.xs },
+  ticketList: { borderTopWidth: 1, borderTopColor: Palette.border, paddingTop: 10, gap: 6 },
   ticketItem: {
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
+    backgroundColor: Palette.surfaceSubtle,
+    borderWidth: 1,
+    borderColor: Palette.border,
     borderRadius: Radii.md,
     padding: 10,
     gap: 2,
   },
-  ticketCode: { color: Palette.indigo400, fontSize: 11, fontWeight: FontWeights.bold },
-  ticketStatus: { color: Palette.emerald400, fontSize: 10, fontWeight: FontWeights.bold },
-  ticketSubject: { color: Palette.slate200, fontSize: FontSizes.xs },
+  ticketCode: { color: Palette.spruce900, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  ticketStatus: { color: Palette.spruce700, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  ticketSubject: { color: Palette.ink, fontSize: FontSizes.xs },
   dangerStack: { gap: 10, marginTop: 4 },
   logoutBtn: {
     height: 44,
-    borderRadius: Radii.lg,
-    backgroundColor: '#1E293B',
+    borderRadius: Radii.md,
+    backgroundColor: Palette.rail,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.railBorder,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
   },
-  logoutText: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
+  logoutText: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   deleteBtn: {
     height: 40,
-    borderRadius: Radii.lg,
-    backgroundColor: 'rgba(244, 63, 94, 0.1)',
+    borderRadius: Radii.md,
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.3)',
+    borderColor: Palette.dangerBorder,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
   },
-  deleteText: { color: Palette.rose500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  deleteText: { color: Palette.red500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   pressed: { opacity: 0.8 },
 });

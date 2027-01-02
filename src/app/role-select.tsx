@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -17,12 +16,13 @@ import { AppTextInput, GradientButton, GradientCard } from '@/components/common'
 import {
   FontSizes,
   FontWeights,
-  Gradients,
   Palette,
   Radii,
   ROLES,
   ROUTES,
+  Shadows,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import { useApplyReferral, useUpdateProfile } from '@/hooks';
 import { useAppStore, useAuthStore } from '@/store';
@@ -43,14 +43,14 @@ const ROLE_OPTIONS: Array<{
     title: 'Find Parking',
     subtitle: 'Search, compare & book safe spots by the hour, day, or month.',
     icon: 'search',
-    accent: Palette.cyan400,
+    accent: Palette.teal,
   },
   {
     value: ROLES.HOST,
     title: 'List My Spot',
     subtitle: 'Earn passive income from your empty allotted parking space.',
     icon: 'home-outline',
-    accent: Palette.emerald400,
+    accent: Palette.spruce700,
   },
   {
     value: ROLES.BOTH,
@@ -58,7 +58,7 @@ const ROLE_OPTIONS: Array<{
     subtitle: 'Switch seamlessly between booking spots and earning from yours.',
     badge: 'Recommended',
     icon: 'swap-horizontal',
-    accent: Palette.indigo400,
+    accent: Palette.spruce900,
   },
 ];
 
@@ -134,9 +134,7 @@ export default function RoleSelectScreen() {
       : null;
 
   return (
-    <LinearGradient colors={Gradients.hero} style={styles.root}>
-      <LinearGradient colors={Gradients.softGlow} style={styles.orbTop} />
-
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <KeyboardAvoidingView
           style={styles.flex}
@@ -154,7 +152,7 @@ export default function RoleSelectScreen() {
                   else router.replace(ROUTES.LOGIN);
                 }}
                 style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                <Ionicons name="arrow-back" size={20} color={Palette.white} />
+                <Ionicons name="arrow-back" size={20} color={Palette.ink} />
               </Pressable>
 
               <View style={styles.stepPill}>
@@ -177,28 +175,24 @@ export default function RoleSelectScreen() {
                 return (
                   <Pressable
                     key={option.value}
-                    onPress={() => {
-                      setSelectedRole(option.value);
-                    }}
+                    onPress={() => setSelectedRole(option.value)}
                     style={({ pressed }) => [pressed && styles.pressed]}>
-                    <LinearGradient
-                      colors={
-                        isSelected
-                          ? ['#312E81', '#1E1B4B']
-                          : Gradients.cardDark
-                      }
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
+                    <View
                       style={[
                         styles.roleCard,
+                        Shadows.sm,
                         isSelected && styles.roleCardSelected,
                       ]}>
                       <View
                         style={[
                           styles.roleIconBox,
-                          isSelected && { backgroundColor: 'rgba(129, 140, 248, 0.22)' },
+                          isSelected && styles.roleIconBoxSelected,
                         ]}>
-                        <Ionicons name={option.icon} size={22} color={option.accent} />
+                        <Ionicons
+                          name={option.icon}
+                          size={20}
+                          color={isSelected ? Palette.spruce900 : option.accent}
+                        />
                       </View>
                       <View style={styles.roleText}>
                         <View style={styles.roleTitleRow}>
@@ -216,7 +210,7 @@ export default function RoleSelectScreen() {
                           <Ionicons name="checkmark" size={14} color={Palette.white} />
                         ) : null}
                       </View>
-                    </LinearGradient>
+                    </View>
                   </Pressable>
                 );
               })}
@@ -227,7 +221,7 @@ export default function RoleSelectScreen() {
               <AppTextInput
                 label="Full Name *"
                 placeholder="e.g. Rahul Verma"
-                leftIcon={<Ionicons name="person-outline" size={18} color={Palette.slate400} />}
+                leftIcon={<Ionicons name="person-outline" size={18} color={Palette.inkMuted} />}
                 value={name}
                 onChangeText={(text) => {
                   setName(text);
@@ -241,7 +235,7 @@ export default function RoleSelectScreen() {
                 placeholder="rahul@example.com"
                 keyboardType="email-address"
                 autoCapitalize="none"
-                leftIcon={<Ionicons name="mail-outline" size={18} color={Palette.slate400} />}
+                leftIcon={<Ionicons name="mail-outline" size={18} color={Palette.inkMuted} />}
                 value={email}
                 onChangeText={(text) => {
                   setEmail(text);
@@ -254,14 +248,14 @@ export default function RoleSelectScreen() {
                 label="Referral Code (Optional)"
                 placeholder="e.g. PKR-AB12CD"
                 autoCapitalize="characters"
-                leftIcon={<Ionicons name="gift-outline" size={18} color={Palette.amber400} />}
+                leftIcon={<Ionicons name="gift-outline" size={18} color={Palette.amber500} />}
                 value={referralCode}
                 onChangeText={setReferralCode}
               />
 
               {apiError ? (
                 <View style={styles.errorBanner}>
-                  <Ionicons name="alert-circle" size={18} color={Palette.rose500} />
+                  <Ionicons name="alert-circle" size={18} color={Palette.red500} />
                   <Text style={styles.errorBannerText}>{apiError}</Text>
                 </View>
               ) : null}
@@ -270,31 +264,23 @@ export default function RoleSelectScreen() {
                 title="Save & Continue"
                 onPress={handleSave}
                 loading={updateProfileMutation.isPending || applyReferralMutation.isPending}
-                rightIcon={<Ionicons name="arrow-forward" size={20} color={Palette.white} />}
+                rightIcon={<Ionicons name="arrow-forward" size={18} color={Palette.white} />}
               />
             </GradientCard>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    position: 'relative',
+    backgroundColor: Palette.canvas,
   },
   flex: {
     flex: 1,
-  },
-  orbTop: {
-    position: 'absolute',
-    top: -120,
-    left: -100,
-    width: 340,
-    height: 340,
-    borderRadius: Radii.full,
   },
   safeArea: {
     flex: 1,
@@ -312,42 +298,40 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: Palette.glassWhite,
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   pressed: {
     opacity: 0.85,
   },
   stepPill: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radii.full,
-    backgroundColor: Palette.glassWhite,
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    borderColor: Palette.spruceBorder,
   },
   stepPillText: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   headerBlock: {
     gap: 8,
   },
   title: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes['2xl'],
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     letterSpacing: -0.5,
   },
   subtitle: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
     lineHeight: 21,
   },
@@ -359,35 +343,41 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     padding: Spacing.base,
-    borderRadius: Radii.xl,
+    borderRadius: Radii.lg,
+    backgroundColor: Palette.surface,
     borderWidth: 1.5,
-    borderColor: Palette.glassBorder,
-    overflow: 'hidden',
+    borderColor: Palette.border,
   },
   roleCardSelected: {
-    borderColor: Palette.indigo400,
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce50,
   },
   radioOuter: {
     width: 24,
     height: 24,
     borderRadius: Radii.full,
     borderWidth: 2,
-    borderColor: Palette.slate500,
+    borderColor: Palette.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
   },
   radioOuterSelected: {
-    borderColor: Palette.emerald500,
-    backgroundColor: Palette.emerald500,
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce900,
   },
   roleIconBox: {
-    width: 44,
-    height: 44,
+    width: 42,
+    height: 42,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  roleIconBoxSelected: {
+    backgroundColor: Palette.surface,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
   roleText: {
     flex: 1,
@@ -400,25 +390,23 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   roleTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   badge: {
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(99, 102, 241, 0.28)',
-    borderWidth: 1,
-    borderColor: 'rgba(129, 140, 248, 0.45)',
+    backgroundColor: Palette.spruce900,
   },
   badgeText: {
-    color: Palette.indigo100,
+    color: Palette.white,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   roleSubtitle: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     lineHeight: 17,
   },
@@ -430,17 +418,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
   errorBannerText: {
     flex: 1,
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
 });

@@ -30,6 +30,7 @@ import {
   Spacing,
   SPOT_TYPES,
   VEHICLE_TYPES,
+  FontFamilies,
 } from '@/constants';
 import { uploadsApi } from '@/api';
 import { useCreateSpot, useCurrentLocation, useSuggestedPrice } from '@/hooks';
@@ -346,7 +347,7 @@ export default function AddSpotScreen() {
           <Pressable
             onPress={handleBack}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>List Your Spot</Text>
@@ -375,7 +376,7 @@ export default function AddSpotScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             {step === 1 ? (
-              <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <GradientCard style={styles.card}>
                 <AppTextInput
                   label="Listing Title *"
                   placeholder="e.g. Covered Spot near Metro Station"
@@ -588,7 +589,7 @@ export default function AddSpotScreen() {
             ) : null}
 
             {step === 2 ? (
-              <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <GradientCard style={styles.card}>
                 <View style={styles.rowBetween}>
                   <Text style={styles.fieldLabel}>Spot Photos (min 3 to submit)</Text>
                   <View
@@ -644,7 +645,7 @@ export default function AddSpotScreen() {
                 </View>
 
                 <Pressable onPress={handleAddSamplePhotos} style={styles.sampleChip}>
-                  <Ionicons name="sparkles" size={14} color={Palette.cyan400} />
+                  <Ionicons name="sparkles" size={14} color={Palette.spruce900} />
                   <Text style={styles.sampleChipText}>Add 3 sample photos (for quick testing)</Text>
                 </Pressable>
 
@@ -688,11 +689,11 @@ export default function AddSpotScreen() {
             ) : null}
 
             {step === 3 ? (
-              <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
-                {/* Suggested Market Range */}
+              <GradientCard style={styles.card}>
+                {/* Suggested Market Range — Obsidian Pine */}
                 {suggestion ? (
                   <LinearGradient
-                    colors={['#312E81', '#1E1B4B']}
+                    colors={Gradients.cardRail}
                     style={styles.suggestionBox}>
                     <View style={styles.rowBetween}>
                       <Text style={styles.suggestionTitle}>Suggested Market Price</Text>
@@ -821,24 +822,22 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   headerTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   headerSub: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   progressWrap: {
     flexDirection: 'row',
@@ -850,10 +849,10 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 4,
     borderRadius: Radii.full,
-    backgroundColor: Palette.slate700,
+    backgroundColor: Palette.surfaceMuted,
   },
   progressSegmentActive: {
-    backgroundColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
   },
   scrollContent: {
     paddingHorizontal: Spacing.base,
@@ -875,9 +874,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   fieldLabel: {
-    color: Palette.slate200,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   chipWrap: {
     flexDirection: 'row',
@@ -891,22 +890,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
   },
   chipActive: {
-    backgroundColor: Palette.indigo600,
-    borderColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   chipActiveEmerald: {
-    backgroundColor: Palette.emerald600,
-    borderColor: Palette.emerald400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   chipText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   chipTextActive: {
     color: Palette.white,
@@ -917,36 +916,36 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 6,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.06)',
+    borderTopColor: Palette.border,
   },
   toggleTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   toggleSub: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   countBadge: {
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surfaceMuted,
   },
   countBadgeReady: {
-    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+    backgroundColor: Palette.spruce50,
   },
   countBadgeText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   addBtn: {
-    width: 48,
-    height: 48,
-    borderRadius: Radii.lg,
-    backgroundColor: Palette.indigo600,
+    width: 46,
+    height: 46,
+    borderRadius: Radii.md,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -958,14 +957,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
   sampleChipText: {
-    color: Palette.cyan400,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   photoGrid: {
     flexDirection: 'row',
@@ -990,22 +989,22 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: 'rgba(17, 21, 20, 0.85)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   suggestionBox: {
     padding: Spacing.md,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.indigo400,
+    borderColor: Palette.railBorder,
     gap: 4,
     overflow: 'hidden',
   },
   suggestionTitle: {
-    color: Palette.indigo100,
+    color: Palette.emerald400,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   suggestionText: {
     color: Palette.white,
@@ -1017,33 +1016,33 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 10,
     padding: Spacing.md,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
   },
   declBoxChecked: {
-    borderColor: Palette.emerald400,
-    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce50,
   },
   radioOuter: {
     width: 22,
     height: 22,
     borderRadius: Radii.full,
     borderWidth: 2,
-    borderColor: Palette.slate500,
+    borderColor: Palette.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
     marginTop: 1,
   },
   radioOuterSelected: {
-    borderColor: Palette.emerald500,
-    backgroundColor: Palette.emerald500,
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce900,
   },
   declText: {
     flex: 1,
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     lineHeight: 18,
   },
@@ -1051,43 +1050,44 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
   errorBannerText: {
     flex: 1,
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   submitStack: {
     gap: 10,
   },
   draftBtn: {
     height: 42,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate600,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   draftBtnText: {
-    color: Palette.slate200,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   pressed: {
     opacity: 0.8,
   },
   locationCard: {
-    backgroundColor: 'rgba(15, 23, 42, 0.7)',
-    borderRadius: Radii.lg,
+    backgroundColor: Palette.surfaceSubtle,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: Spacing.md,
     gap: 10,
   },
@@ -1100,31 +1100,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
   gpsBadgeText: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   coordsText: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   coordsHint: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
     lineHeight: 17,
   },
   gpsError: {
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.xs,
   },
   gpsButton: {
     height: 42,
     borderRadius: Radii.md,
-    backgroundColor: Palette.indigo600,
+    backgroundColor: Palette.spruce900,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1133,15 +1135,15 @@ const styles = StyleSheet.create({
   gpsButtonText: {
     color: Palette.white,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   manualToggle: {
     alignSelf: 'center',
     paddingVertical: 2,
   },
   manualToggleText: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
 });

@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -19,13 +18,13 @@ import {
   APP_CONFIG,
   FontSizes,
   FontWeights,
-  Gradients,
   Palette,
   Radii,
   ROUTES,
   Shadows,
   Spacing,
   STORAGE_KEYS,
+  FontFamilies,
 } from '@/constants';
 import { useSendOtp, useVerifyOtp } from '@/hooks';
 import { getErrorMessage, localStorageUtil } from '@/utils';
@@ -64,7 +63,6 @@ export default function VerifyOtpScreen() {
   const handleDigitChange = (text: string, index: number) => {
     const clean = text.replace(/\D/g, '');
 
-    // Handle paste of full OTP code
     if (clean.length > 1) {
       const nextDigits = Array(APP_CONFIG.OTP_LENGTH).fill('');
       clean
@@ -123,7 +121,6 @@ export default function VerifyOtpScreen() {
       { phone, otp: otpValue, deviceId, platform },
       {
         onSuccess: (res) => {
-          // Returning users with a completed profile skip straight to Home
           if (!res.data.isNewUser && res.data.user.name) {
             router.replace(ROUTES.HOME);
           } else {
@@ -164,9 +161,7 @@ export default function VerifyOtpScreen() {
       : null;
 
   return (
-    <LinearGradient colors={Gradients.hero} style={styles.root}>
-      <LinearGradient colors={Gradients.softGlow} style={styles.orbTop} />
-
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <KeyboardAvoidingView
           style={styles.flex}
@@ -180,16 +175,16 @@ export default function VerifyOtpScreen() {
               <Pressable
                 onPress={handleBack}
                 style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                <Ionicons name="arrow-back" size={20} color={Palette.white} />
+                <Ionicons name="arrow-back" size={20} color={Palette.ink} />
               </Pressable>
             </View>
 
             <View style={styles.content}>
               {/* Header */}
               <View style={styles.headerBlock}>
-                <LinearGradient colors={Gradients.brand} style={[styles.iconBadge, Shadows.glow]}>
-                  <Ionicons name="shield-checkmark-outline" size={28} color={Palette.white} />
-                </LinearGradient>
+                <View style={[styles.iconBadge, Shadows.sm]}>
+                  <Ionicons name="shield-checkmark-outline" size={26} color={Palette.white} />
+                </View>
 
                 <Text style={styles.title}>Verify your number</Text>
                 <Text style={styles.subtitle}>
@@ -199,7 +194,7 @@ export default function VerifyOtpScreen() {
 
                 {devOtpHint ? (
                   <Pressable onPress={handleFillDevOtp} style={styles.devChip}>
-                    <Ionicons name="sparkles" size={14} color={Palette.cyan400} />
+                    <Ionicons name="sparkles" size={14} color={Palette.spruce900} />
                     <Text style={styles.devChipText}>
                       Dev OTP: {devOtpHint} (Tap to auto-fill)
                     </Text>
@@ -234,7 +229,7 @@ export default function VerifyOtpScreen() {
 
                 {apiError ? (
                   <View style={styles.errorBanner}>
-                    <Ionicons name="alert-circle" size={18} color={Palette.rose500} />
+                    <Ionicons name="alert-circle" size={18} color={Palette.red500} />
                     <Text style={styles.errorBannerText}>{apiError}</Text>
                   </View>
                 ) : null}
@@ -244,7 +239,7 @@ export default function VerifyOtpScreen() {
                   onPress={handleVerify}
                   loading={verifyOtpMutation.isPending}
                   disabled={otpValue.length !== APP_CONFIG.OTP_LENGTH || !phone}
-                  rightIcon={<Ionicons name="checkmark-done" size={20} color={Palette.white} />}
+                  rightIcon={<Ionicons name="checkmark-done" size={18} color={Palette.white} />}
                 />
 
                 {/* Resend Row */}
@@ -267,25 +262,17 @@ export default function VerifyOtpScreen() {
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    position: 'relative',
+    backgroundColor: Palette.canvas,
   },
   flex: {
     flex: 1,
-  },
-  orbTop: {
-    position: 'absolute',
-    top: -120,
-    right: -100,
-    width: 320,
-    height: 320,
-    borderRadius: Radii.full,
   },
   safeArea: {
     flex: 1,
@@ -303,14 +290,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: Palette.glassWhite,
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   pressed: {
     opacity: 0.75,
@@ -322,26 +307,27 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   iconBadge: {
-    width: 56,
-    height: 56,
-    borderRadius: Radii.xl,
+    width: 52,
+    height: 52,
+    borderRadius: Radii.lg,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes['3xl'],
-    fontWeight: FontWeights.extrabold,
-    letterSpacing: -0.6,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
+    letterSpacing: -0.7,
   },
   subtitle: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.base,
     lineHeight: 23,
   },
   phoneHighlight: {
-    color: Palette.white,
-    fontWeight: FontWeights.bold,
+    color: Palette.ink,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   devChip: {
     alignSelf: 'flex-start',
@@ -351,14 +337,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
   devChipText: {
-    color: Palette.cyan400,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   formCard: {
     gap: Spacing.base,
@@ -371,60 +357,40 @@ const styles = StyleSheet.create({
   },
   otpBox: {
     flex: 1,
-    height: 56,
-    borderRadius: Radii.lg,
+    height: 54,
+    borderRadius: Radii.md,
     borderWidth: 1.5,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.78)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     fontSize: FontSizes['2xl'],
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold,
     textAlign: 'center',
   },
   otpBoxActive: {
-    borderColor: Palette.indigo400,
-    backgroundColor: 'rgba(79, 70, 229, 0.14)',
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce50,
   },
   otpBoxFilled: {
-    borderColor: Palette.emerald400,
+    borderColor: Palette.spruce700,
+    backgroundColor: Palette.surface,
   },
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
   errorBannerText: {
     flex: 1,
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
-  },
-  successBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(52, 211, 153, 0.35)',
-    borderRadius: Radii.md,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  successTitle: {
-    color: Palette.emerald400,
-    fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
-  },
-  successSubtitle: {
-    color: Palette.slate200,
-    fontSize: FontSizes.xs,
-    marginTop: 2,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   resendRow: {
     flexDirection: 'row',
@@ -434,18 +400,18 @@ const styles = StyleSheet.create({
     paddingTop: 4,
   },
   resendLabel: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
   },
   resendTimer: {
-    color: Palette.slate300,
+    color: Palette.inkMuted,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   resendLink: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   bottomSpacer: {
     height: 16,

@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -9,30 +8,36 @@ import {
   APP_CONFIG,
   FontSizes,
   FontWeights,
-  Gradients,
   Palette,
   Radii,
   ROUTES,
   Shadows,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 
 const HIGHLIGHTS = [
   {
     icon: 'shield-checkmark' as const,
-    color: Palette.emerald400,
+    color: Palette.spruce900,
+    bg: Palette.spruce50,
+    border: Palette.spruceBorder,
     title: 'Verified Spots & Drivers',
     subtitle: 'KYC-checked hosts, vehicle RC verification, and masked in-app chat.',
   },
   {
     icon: 'flash' as const,
-    color: Palette.cyan400,
+    color: Palette.teal,
+    bg: '#F0FDFA',
+    border: '#CCFBF1',
     title: 'Book in Under 60 Seconds',
     subtitle: 'Hourly, daily, or monthly passes near offices, metros, and malls.',
   },
   {
     icon: 'wallet' as const,
-    color: Palette.indigo400,
+    color: Palette.spruce800,
+    bg: Palette.spruce50,
+    border: Palette.spruceBorder,
     title: 'Turn Empty Spots Into Income',
     subtitle: 'List your allotted parking in 3 minutes and earn automatic payouts.',
   },
@@ -40,23 +45,16 @@ const HIGHLIGHTS = [
 
 export default function WelcomeScreen() {
   return (
-    <LinearGradient colors={Gradients.hero} style={styles.root}>
-      {/* Ambient gradient glow orbs */}
-      <LinearGradient colors={Gradients.softGlow} style={styles.orbTop} />
-      <LinearGradient
-        colors={['rgba(16, 185, 129, 0.22)', 'rgba(6, 182, 212, 0.06)', 'transparent']}
-        style={styles.orbBottom}
-      />
-
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}>
           {/* Top Brand Row */}
           <View style={styles.brandRow}>
-            <LinearGradient colors={Gradients.brand} style={[styles.logoBadge, Shadows.glow]}>
-              <Ionicons name="car-sport" size={26} color={Palette.white} />
-            </LinearGradient>
+            <View style={[styles.logoBadge, Shadows.sm]}>
+              <Text style={styles.logoLetter}>P</Text>
+            </View>
             <View>
               <Text style={styles.brandName}>{APP_CONFIG.NAME}</Text>
               <Text style={styles.cityTag}>Verified Gated Parking Across India</Text>
@@ -85,8 +83,12 @@ export default function WelcomeScreen() {
           <View style={styles.cardList}>
             {HIGHLIGHTS.map((item) => (
               <GradientCard key={item.title} style={styles.featureCard}>
-                <View style={styles.iconCircle}>
-                  <Ionicons name={item.icon} size={22} color={item.color} />
+                <View
+                  style={[
+                    styles.iconCircle,
+                    { backgroundColor: item.bg, borderColor: item.border },
+                  ]}>
+                  <Ionicons name={item.icon} size={20} color={item.color} />
                 </View>
                 <View style={styles.cardText}>
                   <Text style={styles.cardTitle}>{item.title}</Text>
@@ -101,12 +103,12 @@ export default function WelcomeScreen() {
             <GradientButton
               title="Get Started"
               onPress={() => router.push(ROUTES.LOGIN)}
-              rightIcon={<Ionicons name="arrow-forward" size={20} color={Palette.white} />}
+              rightIcon={<Ionicons name="arrow-forward" size={18} color={Palette.white} />}
             />
 
             <Pressable
               onPress={() => router.push(ROUTES.LOGIN)}
-              style={({ pressed }) => [styles.loginLinkRow, pressed && { opacity: 0.75 }]}>
+              style={({ pressed }) => [styles.loginLinkRow, pressed && { opacity: 0.7 }]}>
               <Text style={styles.loginLinkLabel}>Already have an account? </Text>
               <Text style={styles.loginLinkAction}>Log in</Text>
             </Pressable>
@@ -117,30 +119,14 @@ export default function WelcomeScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    position: 'relative',
-  },
-  orbTop: {
-    position: 'absolute',
-    top: -120,
-    right: -100,
-    width: 340,
-    height: 340,
-    borderRadius: Radii.full,
-  },
-  orbBottom: {
-    position: 'absolute',
-    bottom: -140,
-    left: -120,
-    width: 360,
-    height: 360,
-    borderRadius: Radii.full,
+    backgroundColor: Palette.canvas,
   },
   safeArea: {
     flex: 1,
@@ -159,25 +145,31 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   logoBadge: {
-    width: 48,
-    height: 48,
-    borderRadius: Radii.lg,
+    width: 44,
+    height: 44,
+    borderRadius: 11,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandName: {
+  logoLetter: {
     color: Palette.white,
+    fontSize: 22,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
+  },
+  brandName: {
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     letterSpacing: -0.3,
   },
   cityTag: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   hero: {
-    gap: Spacing.base,
+    gap: Spacing.md,
     marginTop: Spacing.sm,
   },
   pill: {
@@ -185,36 +177,36 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radii.full,
-    backgroundColor: Palette.glassWhite,
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    borderColor: Palette.spruceBorder,
   },
   liveDot: {
-    width: 8,
-    height: 8,
+    width: 7,
+    height: 7,
     borderRadius: Radii.full,
-    backgroundColor: Palette.emerald400,
+    backgroundColor: Palette.spruce700,
   },
   pillText: {
-    color: Palette.slate200,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   title: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes['4xl'],
-    fontWeight: FontWeights.extrabold,
-    lineHeight: 44,
-    letterSpacing: -0.8,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
+    lineHeight: 43,
+    letterSpacing: -0.9,
   },
   titleAccent: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
   },
   subtitle: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.base,
     lineHeight: 24,
   },
@@ -227,10 +219,10 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   iconCircle: {
-    width: 44,
-    height: 44,
+    width: 42,
+    height: 42,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -239,12 +231,12 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   cardTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   cardSubtitle: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
     lineHeight: 19,
   },
@@ -253,7 +245,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   termsText: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
     textAlign: 'center',
     lineHeight: 18,
@@ -265,12 +257,12 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   loginLinkLabel: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
   },
   loginLinkAction: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
 });

@@ -23,6 +23,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useCancelPass,
@@ -116,7 +117,7 @@ export default function PassesAlertsScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.PROFILE))}
             style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Passes, Alerts &amp; Disputes</Text>
@@ -160,8 +161,8 @@ export default function PassesAlertsScreen() {
             </View>
           ) : tab === 'passes' ? (
             passes.length === 0 ? (
-              <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-                <Ionicons name="repeat-outline" size={30} color={Palette.indigo400} />
+              <GradientCard style={styles.emptyCard}>
+                <Ionicons name="repeat-outline" size={30} color={Palette.spruce900} />
                 <Text style={styles.emptyTitle}>No monthly passes yet</Text>
                 <Text style={styles.emptySub}>
                   Book a monthly plan from any spot to manage renewals here.
@@ -174,7 +175,7 @@ export default function PassesAlertsScreen() {
               </GradientCard>
             ) : (
               passes.map((pass) => (
-                <GradientCard key={pass.id} colors={['#151C2F', '#0F172A']} style={styles.card}>
+                <GradientCard key={pass.id} style={styles.card}>
                   <View style={styles.rowBetween}>
                     <Text style={styles.codeText}>{pass.passCode}</Text>
                     <View
@@ -209,7 +210,7 @@ export default function PassesAlertsScreen() {
                               { onError: (err) => Alert.alert('Update Failed', getErrorMessage(err)) }
                             )
                           }
-                          trackColor={{ false: Palette.slate700, true: Palette.emerald600 }}
+                          trackColor={{ false: Palette.borderStrong, true: Palette.spruce900 }}
                           thumbColor={Palette.white}
                         />
                       </View>
@@ -231,8 +232,8 @@ export default function PassesAlertsScreen() {
             )
           ) : tab === 'waitlist' ? (
             waitlist.length === 0 ? (
-              <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-                <Ionicons name="notifications-outline" size={30} color={Palette.cyan400} />
+              <GradientCard style={styles.emptyCard}>
+                <Ionicons name="notifications-outline" size={30} color={Palette.teal} />
                 <Text style={styles.emptyTitle}>No waitlist alerts</Text>
                 <Text style={styles.emptySub}>
                   Tap "Notify Me When Free" on Search when an area has no open spots.
@@ -245,10 +246,10 @@ export default function PassesAlertsScreen() {
               </GradientCard>
             ) : (
               waitlist.map((entry) => (
-                <GradientCard key={entry.id} colors={['#151C2F', '#0F172A']} style={styles.card}>
+                <GradientCard key={entry.id} style={styles.card}>
                   <View style={styles.rowBetween}>
                     <View style={styles.inlineRow}>
-                      <Ionicons name="location-outline" size={16} color={Palette.cyan400} />
+                      <Ionicons name="location-outline" size={16} color={Palette.teal} />
                       <Text style={styles.titleText}>{entry.label || 'Saved Area Alert'}</Text>
                     </View>
                     <Pressable onPress={() => handleRemoveAlert(entry)} style={styles.trashBtn}>
@@ -265,8 +266,8 @@ export default function PassesAlertsScreen() {
               ))
             )
           ) : disputes.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-              <Ionicons name="shield-checkmark-outline" size={30} color={Palette.emerald400} />
+            <GradientCard style={styles.emptyCard}>
+              <Ionicons name="shield-checkmark-outline" size={30} color={Palette.spruce700} />
               <Text style={styles.emptyTitle}>No disputes raised</Text>
               <Text style={styles.emptySub}>
                 If a booking issue ever occurs, raise a dispute directly from Booking Detail.
@@ -274,7 +275,7 @@ export default function PassesAlertsScreen() {
             </GradientCard>
           ) : (
             disputes.map((dispute) => (
-              <GradientCard key={dispute.id} colors={['#151C2F', '#0F172A']} style={styles.card}>
+              <GradientCard key={dispute.id} style={styles.card}>
                 <Pressable
                   onPress={() =>
                     dispute.booking?.id &&
@@ -330,74 +331,74 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   tabWrap: { paddingHorizontal: Spacing.base, marginBottom: Spacing.sm },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.xl,
+    backgroundColor: Palette.surfaceMuted,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: 4,
     gap: 4,
   },
   tabBtn: {
     flex: 1,
     paddingVertical: 9,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     alignItems: 'center',
   },
-  tabBtnActive: { backgroundColor: Palette.indigo600 },
-  tabText: { color: Palette.slate400, fontSize: 11, fontWeight: FontWeights.bold },
+  tabBtnActive: { backgroundColor: Palette.spruce900 },
+  tabText: { color: Palette.inkSecondary, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   tabTextActive: { color: Palette.white },
   scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
   card: { padding: Spacing.base, gap: 8 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   inlineRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
-  codeText: { color: Palette.slate300, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  titleText: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  subText: { color: Palette.slate400, fontSize: FontSizes.xs, lineHeight: 17 },
-  dateText: { color: Palette.slate500, fontSize: 10 },
-  priceText: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
+  codeText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  titleText: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  subText: { color: Palette.inkMuted, fontSize: FontSizes.xs, lineHeight: 17 },
+  dateText: { color: Palette.inkMuted, fontSize: 10 },
+  priceText: { color: Palette.spruce900, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
   badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radii.full },
-  badgeGreen: { backgroundColor: 'rgba(16, 185, 129, 0.18)' },
-  badgeAmber: { backgroundColor: 'rgba(245, 158, 11, 0.18)' },
-  badgeMuted: { backgroundColor: 'rgba(148, 163, 184, 0.18)' },
-  badgeText: { fontSize: 10, fontWeight: FontWeights.bold },
-  textGreen: { color: Palette.emerald400 },
-  textAmber: { color: Palette.amber400 },
-  textMuted: { color: Palette.slate400 },
+  badgeGreen: { backgroundColor: Palette.spruce50 },
+  badgeAmber: { backgroundColor: Palette.amberSoft },
+  badgeMuted: { backgroundColor: Palette.surfaceMuted },
+  badgeText: { fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  textGreen: { color: Palette.spruce700 },
+  textAmber: { color: Palette.amber500 },
+  textMuted: { color: Palette.inkSecondary },
   dangerBtn: {
     marginTop: 4,
     height: 36,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
+    borderColor: Palette.dangerBorder,
+    backgroundColor: Palette.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dangerText: { color: Palette.rose500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  dangerText: { color: Palette.red500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   trashBtn: { padding: 6 },
   resolutionBox: {
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
     borderRadius: Radii.md,
     padding: 8,
     gap: 2,
   },
-  resolutionLabel: { color: Palette.emerald400, fontSize: 10, fontWeight: FontWeights.bold },
-  resolutionText: { color: Palette.slate200, fontSize: 11 },
+  resolutionLabel: { color: Palette.spruce900, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  resolutionText: { color: Palette.ink, fontSize: 11 },
   emptyCard: { alignItems: 'center', gap: 10, paddingVertical: Spacing.xl },
-  emptyTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  emptySub: { color: Palette.slate400, fontSize: FontSizes.xs, textAlign: 'center', lineHeight: 18 },
+  emptyTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  emptySub: { color: Palette.inkSecondary, fontSize: FontSizes.xs, textAlign: 'center', lineHeight: 18 },
 });

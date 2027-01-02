@@ -26,6 +26,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useActiveCoupons,
@@ -361,14 +362,14 @@ export default function SpotDetailScreen() {
 
           {/* Description */}
           {spot.description ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.sectionCard}>
+            <GradientCard style={styles.sectionCard}>
               <Text style={styles.sectionTitle}>About This Spot</Text>
               <Text style={styles.bodyText}>{spot.description}</Text>
             </GradientCard>
           ) : null}
 
           {/* Host Card */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.sectionCard}>
+          <GradientCard style={styles.sectionCard}>
             <View style={styles.hostRow}>
               <LinearGradient colors={Gradients.brand} style={styles.avatar}>
                 <Text style={styles.avatarText}>
@@ -381,14 +382,14 @@ export default function SpotDetailScreen() {
                   Trust Level: {spot.host?.trustLevel ?? 'BASIC'}
                 </Text>
               </View>
-              <Ionicons name="shield-checkmark" size={22} color={Palette.emerald400} />
+              <Ionicons name="shield-checkmark" size={22} color={Palette.spruce700} />
             </View>
 
             {spot.hostBadges && spot.hostBadges.length > 0 ? (
               <View style={styles.chipRow}>
                 {spot.hostBadges.map((b) => (
                   <View key={b.code} style={styles.badgeChip}>
-                    <Ionicons name="ribbon-outline" size={12} color={Palette.amber400} />
+                    <Ionicons name="ribbon-outline" size={12} color={Palette.amber500} />
                     <Text style={styles.badgeChipText}>{b.label}</Text>
                   </View>
                 ))}
@@ -398,11 +399,11 @@ export default function SpotDetailScreen() {
 
           {/* Rules */}
           {spot.rules && spot.rules.length > 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.sectionCard}>
+            <GradientCard style={styles.sectionCard}>
               <Text style={styles.sectionTitle}>Parking Rules</Text>
               {spot.rules.map((rule) => (
                 <View key={rule} style={styles.ruleRow}>
-                  <Ionicons name="checkmark-circle-outline" size={16} color={Palette.emerald400} />
+                  <Ionicons name="checkmark-circle-outline" size={16} color={Palette.spruce700} />
                   <Text style={styles.ruleText}>{rule}</Text>
                 </View>
               ))}
@@ -411,7 +412,7 @@ export default function SpotDetailScreen() {
 
           {/* Booking Quote & Vehicle Card */}
           {!isOwnSpot && spot.status === 'ACTIVE' ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.sectionCard}>
+            <GradientCard style={styles.sectionCard}>
               <Text style={styles.sectionTitle}>Choose Booking Plan</Text>
 
               <View style={styles.typeTabs}>
@@ -468,21 +469,21 @@ export default function SpotDetailScreen() {
                     padding: 12,
                     borderRadius: Radii.md,
                     borderWidth: 1,
-                    borderColor: 'rgba(16, 185, 129, 0.28)',
-                    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                    borderColor: Palette.spruceBorder,
+                    backgroundColor: Palette.spruce50,
                   }}>
                   <View style={styles.flex}>
-                    <Text style={{ color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold }}>
+                    <Text style={{ color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold}}>
                       Recurring Monthly Pass
                     </Text>
-                    <Text style={{ color: Palette.slate300, fontSize: 11, marginTop: 2 }}>
+                    <Text style={{ color: Palette.inkSecondary, fontSize: 11, marginTop: 2 }}>
                       Auto-renews every 30 days. Cancel anytime in Passes.
                     </Text>
                   </View>
                   <Switch
                     value={asMonthlyPass}
                     onValueChange={setAsMonthlyPass}
-                    trackColor={{ false: Palette.slate700, true: Palette.emerald600 }}
+                    trackColor={{ false: Palette.borderStrong, true: Palette.spruce900 }}
                     thumbColor={Palette.white}
                   />
                 </View>
@@ -505,7 +506,7 @@ export default function SpotDetailScreen() {
                         <Ionicons
                           name="car-outline"
                           size={14}
-                          color={active ? Palette.white : Palette.slate300}
+                          color={active ? Palette.white : Palette.inkSecondary}
                         />
                         <Text style={[styles.durChipText, active && { color: Palette.white }]}>
                           {v.plateNo}
@@ -519,7 +520,7 @@ export default function SpotDetailScreen() {
               {/* Promo Coupon Section */}
               <View style={styles.couponBox}>
                 <View style={styles.couponInputRow}>
-                  <Ionicons name="pricetag-outline" size={16} color={Palette.emerald400} />
+                  <Ionicons name="pricetag-outline" size={16} color={Palette.spruce700} />
                   <TextInput
                     value={couponInput}
                     onChangeText={(t) => {
@@ -527,7 +528,7 @@ export default function SpotDetailScreen() {
                       if (couponError) setCouponError(null);
                     }}
                     placeholder="Enter promo code"
-                    placeholderTextColor={Palette.slate500}
+                    placeholderTextColor={Palette.inkMuted}
                     autoCapitalize="characters"
                     style={styles.couponInput}
                   />
@@ -558,11 +559,11 @@ export default function SpotDetailScreen() {
                 </View>
 
                 {couponMessage ? (
-                  <Text style={[styles.couponMsg, { color: Palette.emerald400 }]}>
+                  <Text style={[styles.couponMsg, { color: Palette.spruce700 }]}>
                     {couponMessage}
                   </Text>
                 ) : couponError ? (
-                  <Text style={[styles.couponMsg, { color: Palette.rose500 }]}>
+                  <Text style={[styles.couponMsg, { color: Palette.red500 }]}>
                     {couponError}
                   </Text>
                 ) : null}
@@ -604,22 +605,22 @@ export default function SpotDetailScreen() {
                     padding: 10,
                     borderRadius: Radii.md,
                     borderWidth: 1,
-                    borderColor: 'rgba(245, 158, 11, 0.3)',
-                    backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                    borderColor: Palette.amberBorder,
+                    backgroundColor: Palette.amberSoft,
                   }}>
-                  <Ionicons name="sparkles" size={16} color={Palette.amber400} />
+                  <Ionicons name="sparkles" size={16} color={Palette.amber500} />
                   <View style={styles.flex}>
-                    <Text style={{ color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold }}>
+                    <Text style={{ color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold}}>
                       Use ParkCoins ({pointsData.balance} available)
                     </Text>
-                    <Text style={{ color: Palette.slate300, fontSize: 10.5 }}>
+                    <Text style={{ color: Palette.inkSecondary, fontSize: 10.5 }}>
                       Worth up to {formatINR(pointsData.inrValue)} (max {pointsData.config.maxRedeemPercent}% off base)
                     </Text>
                   </View>
                   <Switch
                     value={usePoints}
                     onValueChange={setUsePoints}
-                    trackColor={{ false: Palette.slate700, true: Palette.amber400 }}
+                    trackColor={{ false: Palette.borderStrong, true: Palette.amber500 }}
                     thumbColor={Palette.white}
                   />
                 </View>
@@ -686,7 +687,7 @@ export default function SpotDetailScreen() {
           ) : null}
 
           {/* Reviews */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.sectionCard}>
+          <GradientCard style={styles.sectionCard}>
             <View style={styles.titleRow}>
               <Text style={styles.sectionTitle}>Reviews</Text>
               <Text style={styles.hostMeta}>{reviews.length} total</Text>
@@ -749,8 +750,8 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: Spacing.xl,
   },
-  loadingText: { color: Palette.slate300, fontSize: FontSizes.sm },
-  errorTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.bold },
+  loadingText: { color: Palette.inkSecondary, fontSize: FontSizes.sm },
+  errorTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   scrollContent: { paddingBottom: 110 },
   galleryWrap: { width: SCREEN_WIDTH, height: 260, position: 'relative' },
   heroPhoto: { width: SCREEN_WIDTH, height: 260 },
@@ -785,7 +786,7 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
     backgroundColor: 'rgba(9, 13, 22, 0.72)',
   },
-  photoCounterText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  photoCounterText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   instantPill: {
     position: 'absolute',
     bottom: 12,
@@ -798,7 +799,7 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
     backgroundColor: Palette.emerald600,
   },
-  instantPillText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  instantPillText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   body: { paddingHorizontal: Spacing.base, paddingTop: Spacing.base, gap: Spacing.md },
   titleBlock: { gap: 8 },
   titleRow: {
@@ -809,9 +810,9 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   ratingBadge: {
     flexDirection: 'row',
@@ -820,11 +821,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    backgroundColor: Palette.amberSoft,
   },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  ratingText: { color: Palette.amber400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  address: { color: Palette.slate300, fontSize: FontSizes.sm, lineHeight: 20 },
+  ratingText: { color: Palette.amber500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  address: { color: Palette.inkSecondary, fontSize: FontSizes.sm, lineHeight: 20 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   infoChip: {
     flexDirection: 'row',
@@ -833,13 +834,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surfaceMuted,
   },
-  evChip: { backgroundColor: 'rgba(6, 182, 212, 0.16)' },
-  infoChipText: { color: Palette.slate200, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
+  evChip: { backgroundColor: Palette.spruce50, borderWidth: 1, borderColor: Palette.spruceBorder },
+  infoChipText: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
   sectionCard: { gap: 10, padding: Spacing.base },
-  sectionTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  bodyText: { color: Palette.slate300, fontSize: FontSizes.sm, lineHeight: 20 },
+  sectionTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  bodyText: { color: Palette.inkSecondary, fontSize: FontSizes.sm, lineHeight: 20 },
   hostRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar: {
     width: 44,
@@ -848,9 +849,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  hostName: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  hostMeta: { color: Palette.slate400, fontSize: FontSizes.xs },
+  avatarText: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  hostName: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  hostMeta: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   badgeChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -858,27 +859,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(245, 158, 11, 0.14)',
+    backgroundColor: Palette.amberSoft,
   },
-  badgeChipText: { color: Palette.amber400, fontSize: 10, fontWeight: FontWeights.bold },
+  badgeChipText: { color: Palette.amber500, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   ruleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  ruleText: { color: Palette.slate200, fontSize: FontSizes.sm },
+  ruleText: { color: Palette.inkSecondary, fontSize: FontSizes.sm },
   typeTabs: { flexDirection: 'row', gap: 8 },
   typeTab: {
     flex: 1,
     paddingVertical: 10,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
     alignItems: 'center',
     gap: 2,
   },
-  typeTabActive: { borderColor: Palette.indigo400, backgroundColor: Palette.indigo600 },
-  typeTabLabel: { color: Palette.slate400, fontSize: 10, fontWeight: FontWeights.bold },
-  typeTabLabelActive: { color: Palette.indigo100 },
-  typeTabPrice: { color: Palette.slate200, fontSize: FontSizes.sm, fontWeight: FontWeights.extrabold },
-  subLabel: { color: Palette.slate300, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, marginTop: 4 },
+  typeTabActive: { borderColor: Palette.spruce900, backgroundColor: Palette.spruce900 },
+  typeTabLabel: { color: Palette.inkMuted, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  typeTabLabelActive: { color: '#DCFCE7' },
+  typeTabPrice: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  subLabel: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold, marginTop: 4 },
   durChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -887,44 +888,46 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: Radii.full,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
   },
-  durChipActive: { borderColor: Palette.indigo400, backgroundColor: Palette.indigo600 },
-  durChipText: { color: Palette.slate300, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  warnText: { color: Palette.amber400, fontSize: FontSizes.xs },
+  durChipActive: { borderColor: Palette.spruce900, backgroundColor: Palette.spruce900 },
+  durChipText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  warnText: { color: Palette.amber500, fontSize: FontSizes.xs },
   breakdownBox: {
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.lg,
+    backgroundColor: Palette.surfaceSubtle,
+    borderRadius: Radii.md,
     padding: Spacing.md,
     gap: 6,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     marginTop: 4,
   },
   breakRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  breakLabel: { color: Palette.slate400, fontSize: FontSizes.xs },
-  breakVal: { color: Palette.slate200, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
-  breakDivider: { height: 1, backgroundColor: Palette.slate700, marginVertical: 4 },
-  totalLabel: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  totalVal: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
+  breakLabel: { color: Palette.inkSecondary, fontSize: FontSizes.xs },
+  breakVal: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  breakDivider: { height: 1, backgroundColor: Palette.border, marginVertical: 4 },
+  totalLabel: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  totalVal: { color: Palette.spruce900, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
+    borderWidth: 1,
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     padding: 10,
   },
-  errorBannerText: { flex: 1, color: Palette.rose500, fontSize: FontSizes.xs },
+  errorBannerText: { flex: 1, color: Palette.red500, fontSize: FontSizes.xs },
   reviewItem: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.06)',
+    borderTopColor: Palette.border,
     paddingTop: 10,
     gap: 4,
   },
-  reviewerName: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  reviewComment: { color: Palette.slate300, fontSize: FontSizes.xs, lineHeight: 18 },
+  reviewerName: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  reviewComment: { color: Palette.inkSecondary, fontSize: FontSizes.xs, lineHeight: 18 },
   bottomBar: {
     position: 'absolute',
     bottom: 0,
@@ -937,12 +940,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.base,
     paddingTop: 12,
     paddingBottom: 12,
-    backgroundColor: '#090D16',
+    backgroundColor: Palette.surface,
     borderTopWidth: 1,
-    borderTopColor: Palette.slate800,
+    borderTopColor: Palette.border,
   },
-  bottomPrice: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
-  bottomPriceSub: { color: Palette.slate400, fontSize: 10 },
+  bottomPrice: { color: Palette.ink, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  bottomPriceSub: { color: Palette.inkMuted, fontSize: 10 },
   bookBtn: { flex: 1 },
   couponBox: { gap: 8, marginTop: 4 },
   couponInputRow: {
@@ -954,35 +957,35 @@ const styles = StyleSheet.create({
     paddingRight: 6,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
   },
   couponInput: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold,
     letterSpacing: 0.6,
   },
   couponApplyBtn: {
     paddingHorizontal: 14,
     height: 32,
     borderRadius: Radii.sm,
-    backgroundColor: Palette.emerald600,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  couponApplyText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  couponApplyText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   couponRemoveBtn: {
     paddingHorizontal: 12,
     height: 32,
     borderRadius: Radii.sm,
-    backgroundColor: 'rgba(244, 63, 94, 0.16)',
+    backgroundColor: Palette.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  couponRemoveText: { color: Palette.rose500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  couponMsg: { fontSize: 11, fontWeight: FontWeights.semibold },
+  couponRemoveText: { color: Palette.red500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  couponMsg: { fontSize: 11, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
   offerChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -991,9 +994,9 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: Radii.full,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+    borderColor: Palette.spruceBorder,
+    backgroundColor: Palette.spruce50,
   },
-  offerChipCode: { color: Palette.emerald400, fontSize: 10.5, fontWeight: FontWeights.extrabold },
-  offerChipLabel: { color: Palette.slate300, fontSize: 10.5 },
+  offerChipCode: { color: Palette.spruce900, fontSize: 10.5, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  offerChipLabel: { color: Palette.inkSecondary, fontSize: 10.5 },
 });

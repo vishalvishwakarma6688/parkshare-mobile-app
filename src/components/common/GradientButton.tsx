@@ -7,7 +7,7 @@ import {
   Text,
   type ViewStyle,
 } from 'react-native';
-import { FontWeights, Gradients, Palette, Radii, Shadows } from '@/constants';
+import { FontWeights, Gradients, Palette, Radii, Shadows, FontFamilies } from '@/constants';
 
 interface GradientButtonProps {
   title: string;
@@ -38,7 +38,7 @@ export function GradientButton({
       disabled={isDisabled}
       style={({ pressed }) => [
         styles.wrapper,
-        Shadows.glow,
+        Shadows.sm,
         pressed && !isDisabled && styles.pressed,
         isDisabled && styles.disabled,
         style,
@@ -64,7 +64,7 @@ export function GradientButton({
 
 const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     overflow: 'hidden',
   },
   gradient: {
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   label: {
     color: Palette.white,
     fontSize: 15,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold,
     letterSpacing: 0.2,
   },
   pressed: {

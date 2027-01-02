@@ -23,6 +23,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useAddBlackout,
@@ -224,7 +225,7 @@ export default function HostSpotManageScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle} numberOfLines={1}>
@@ -235,14 +236,14 @@ export default function HostSpotManageScreen() {
           <Pressable
             onPress={() => router.push(ROUTES.SPOT_DETAIL(spot.id) as Href)}
             style={styles.previewBtn}>
-            <Ionicons name="eye-outline" size={16} color={Palette.cyan400} />
+            <Ionicons name="eye-outline" size={16} color={Palette.spruce900} />
             <Text style={styles.previewText}>Preview</Text>
           </Pressable>
         </View>
 
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           {/* Quick Status Control */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Listing Visibility</Text>
             <View style={styles.rowGap}>
               {spot.status === 'ACTIVE' ? (
@@ -276,7 +277,7 @@ export default function HostSpotManageScreen() {
           </GradientCard>
 
           {/* Edit Details, Pricing & Booking Mode */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Details, Pricing &amp; Approval Mode</Text>
 
             <Text style={styles.fieldLabel}>Title</Text>
@@ -326,7 +327,7 @@ export default function HostSpotManageScreen() {
               <Switch
                 value={instantBook}
                 onValueChange={setInstantBook}
-                trackColor={{ false: Palette.slate700, true: Palette.emerald600 }}
+                trackColor={{ false: Palette.borderStrong, true: Palette.spruce900 }}
                 thumbColor={Palette.white}
               />
             </View>
@@ -339,7 +340,7 @@ export default function HostSpotManageScreen() {
               <Switch
                 value={hasEv}
                 onValueChange={setHasEv}
-                trackColor={{ false: Palette.slate700, true: Palette.cyan500 }}
+                trackColor={{ false: Palette.borderStrong, true: Palette.teal }}
                 thumbColor={Palette.white}
               />
             </View>
@@ -353,7 +354,7 @@ export default function HostSpotManageScreen() {
           </GradientCard>
 
           {/* Weekly Availability */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Weekly Availability</Text>
             <View style={styles.dayRow}>
               {DAYS.map((d) => {
@@ -387,7 +388,7 @@ export default function HostSpotManageScreen() {
           </GradientCard>
 
           {/* Blackout Dates */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Block Spot Temporarily</Text>
             <View style={styles.grid2}>
               <View style={styles.flex}>
@@ -401,7 +402,7 @@ export default function HostSpotManageScreen() {
             </View>
             <GradientButton
               title="Add Blackout"
-              colors={['#334155', '#1E293B']}
+              colors={Gradients.cardRail}
               loading={addBlackout.isPending}
               onPress={handleAddBlackout}
             />
@@ -420,7 +421,7 @@ export default function HostSpotManageScreen() {
           </GradientCard>
 
           {/* Upcoming Bookings */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>
               Upcoming Bookings ({calendar?.bookings?.length ?? 0})
             </Text>
@@ -465,17 +466,15 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.spruce700, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   previewBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -483,22 +482,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
-  previewText: { color: Palette.cyan400, fontSize: 11, fontWeight: FontWeights.bold },
+  previewText: { color: Palette.spruce900, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
   card: { padding: Spacing.base, gap: 10 },
-  cardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  titleText: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.bold },
-  fieldLabel: { color: Palette.slate400, fontSize: 11, fontWeight: FontWeights.semibold },
-  subText: { color: Palette.slate400, fontSize: 11, lineHeight: 16 },
+  cardTitle: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  titleText: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  fieldLabel: { color: Palette.inkSecondary, fontSize: 11, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  subText: { color: Palette.inkMuted, fontSize: 11, lineHeight: 16 },
   input: {
     height: 42,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     paddingHorizontal: 12,
     fontSize: FontSizes.xs,
   },
@@ -506,9 +507,9 @@ const styles = StyleSheet.create({
     minHeight: 64,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     padding: 10,
     fontSize: FontSizes.xs,
     textAlignVertical: 'top',
@@ -522,29 +523,29 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 4,
   },
-  switchTitle: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  switchTitle: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   dayRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 4 },
   dayChip: {
     flex: 1,
     paddingVertical: 8,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
     alignItems: 'center',
   },
-  dayChipActive: { backgroundColor: Palette.emerald600, borderColor: Palette.emerald400 },
-  dayText: { color: Palette.slate400, fontSize: 10, fontWeight: FontWeights.bold },
+  dayChipActive: { backgroundColor: Palette.spruce900, borderColor: Palette.spruce900 },
+  dayText: { color: Palette.inkSecondary, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   dayTextActive: { color: Palette.white },
   miniList: { gap: 6, marginTop: 4 },
   miniItem: {
     padding: 10,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    backgroundColor: Palette.surfaceSubtle,
     borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.16)',
+    borderColor: Palette.border,
     gap: 2,
   },
-  miniTitle: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  statusTag: { color: Palette.cyan400, fontSize: 9, fontWeight: FontWeights.bold },
+  miniTitle: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  statusTag: { color: Palette.spruce900, fontSize: 9, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
 });

@@ -22,6 +22,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import { useDemandHeatmap, useHostAnalytics } from '@/hooks';
 import { useAppStore } from '@/store';
@@ -102,9 +103,9 @@ export default function HostAnalyticsScreen() {
   };
 
   const getHeatColor = (level: 'HIGH' | 'MEDIUM' | 'LOW') => {
-    if (level === 'HIGH') return { bg: 'rgba(244, 63, 94, 0.18)', text: Palette.rose500 };
-    if (level === 'MEDIUM') return { bg: 'rgba(245, 158, 11, 0.18)', text: Palette.amber400 };
-    return { bg: 'rgba(16, 185, 129, 0.16)', text: Palette.emerald400 };
+    if (level === 'HIGH') return { bg: Palette.dangerSoft, text: Palette.red500 };
+    if (level === 'MEDIUM') return { bg: Palette.amberSoft, text: Palette.amber500 };
+    return { bg: Palette.spruce50, text: Palette.spruce700 };
   };
 
   return (
@@ -114,7 +115,7 @@ export default function HostAnalyticsScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
             style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Host Analytics</Text>
@@ -132,9 +133,9 @@ export default function HostAnalyticsScreen() {
               tintColor={Palette.emerald400}
             />
           }>
-          {/* Summary Hero */}
+          {/* Summary Hero — Obsidian Pine */}
           <LinearGradient
-            colors={['#14532D', '#0F172A']}
+            colors={Gradients.cardRail}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.heroCard}>
@@ -179,7 +180,7 @@ export default function HostAnalyticsScreen() {
           {analyticsQuery.isLoading ? (
             <ActivityIndicator color={Palette.emerald400} />
           ) : !analytics?.spots || analytics.spots.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               <Text style={styles.subText}>List a parking spot to start tracking analytics.</Text>
             </GradientCard>
           ) : (
@@ -187,7 +188,7 @@ export default function HostAnalyticsScreen() {
               <Pressable
                 key={s.id}
                 onPress={() => router.push(ROUTES.HOST_SPOT(s.id) as Href)}>
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+                <GradientCard style={styles.card}>
                   <View style={styles.rowBetween}>
                     <Text style={styles.cardTitle} numberOfLines={1}>
                       {s.title}
@@ -235,15 +236,15 @@ export default function HostAnalyticsScreen() {
           </View>
 
           {!center ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               <Text style={styles.subText}>
                 Enable GPS on Home or Search to see demand scores around your real location.
               </Text>
             </GradientCard>
           ) : heatmapQuery.isLoading ? (
-            <ActivityIndicator color={Palette.cyan400} />
+            <ActivityIndicator color={Palette.spruce900} />
           ) : !heatmap?.cells || heatmap.cells.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               <Text style={styles.subText}>
                 No active spots found within {radius} km of {center.label}. Try expanding the
                 radius.
@@ -253,10 +254,7 @@ export default function HostAnalyticsScreen() {
             heatmap.cells.map((cell) => {
               const heat = getHeatColor(cell.heatLevel);
               return (
-                <GradientCard
-                  key={`${cell.lat}-${cell.lng}`}
-                  colors={['#151C2F', '#0F172A']}
-                  style={styles.card}>
+                <GradientCard key={`${cell.lat}-${cell.lng}`} style={styles.card}>
                   <View style={styles.rowBetween}>
                     <View>
                       <Text style={styles.cardTitle}>
@@ -309,32 +307,30 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
   heroCard: {
     borderRadius: Radii.xl,
     padding: Spacing.lg,
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.25)',
+    borderColor: Palette.railBorder,
   },
-  heroLabel: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
-  heroValue: { color: Palette.white, fontSize: 32, fontWeight: FontWeights.extrabold },
+  heroLabel: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  heroValue: { color: Palette.white, fontSize: 32, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
   statsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
   statBox: { flex: 1, alignItems: 'center' },
-  statNum: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold },
-  statLbl: { color: Palette.slate300, fontSize: 11 },
-  statDivider: { width: 1, height: 28, backgroundColor: 'rgba(255, 255, 255, 0.14)' },
+  statNum: { color: Palette.white, fontSize: FontSizes.xl, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  statLbl: { color: Palette.railMuted, fontSize: 11 },
+  statDivider: { width: 1, height: 28, backgroundColor: Palette.railBorder },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
   hostBadge: {
     flexDirection: 'row',
@@ -343,36 +339,36 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(245, 158, 11, 0.14)',
+    backgroundColor: 'rgba(245, 158, 11, 0.16)',
   },
-  hostBadgeText: { color: Palette.amber400, fontSize: 10, fontWeight: FontWeights.bold },
-  sectionTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold, marginTop: 4 },
+  hostBadgeText: { color: Palette.amber400, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  sectionTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold, marginTop: 4 },
   card: { padding: Spacing.base, gap: 6 },
-  cardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, flex: 1 },
-  earnText: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
-  subText: { color: Palette.slate400, fontSize: 11 },
-  metaText: { color: Palette.slate300, fontSize: 11 },
+  cardTitle: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold, flex: 1 },
+  earnText: { color: Palette.spruce900, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  subText: { color: Palette.inkMuted, fontSize: 11 },
+  metaText: { color: Palette.inkSecondary, fontSize: 11 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   inlineRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  ratingText: { color: Palette.amber400, fontSize: 11, fontWeight: FontWeights.bold },
+  ratingText: { color: Palette.amber500, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   radiusRow: { flexDirection: 'row', gap: 8 },
   radiusChip: {
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
   },
-  radiusChipActive: { backgroundColor: Palette.indigo600, borderColor: Palette.indigo400 },
-  radiusText: { color: Palette.slate400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  radiusChipActive: { backgroundColor: Palette.spruce900, borderColor: Palette.spruce900 },
+  radiusText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   radiusTextActive: { color: Palette.white },
   heatPill: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: Radii.full },
-  heatText: { fontSize: 10, fontWeight: FontWeights.bold },
+  heatText: { fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   barTrack: {
     height: 6,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(148, 163, 184, 0.16)',
+    backgroundColor: Palette.surfaceMuted,
     overflow: 'hidden',
     marginTop: 2,
   },

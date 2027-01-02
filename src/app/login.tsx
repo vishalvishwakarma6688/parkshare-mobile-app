@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -17,13 +16,13 @@ import { AppTextInput, GradientButton, GradientCard } from '@/components/common'
 import {
   FontSizes,
   FontWeights,
-  Gradients,
   Palette,
   Radii,
   ROUTES,
   Shadows,
   Spacing,
   VALIDATION_REGEX,
+  FontFamilies,
 } from '@/constants';
 import { useSendOtp } from '@/hooks';
 import { useAppStore, useAuthStore } from '@/store';
@@ -89,9 +88,7 @@ export default function LoginScreen() {
   const apiError = sendOtpMutation.isError ? getErrorMessage(sendOtpMutation.error) : null;
 
   return (
-    <LinearGradient colors={Gradients.hero} style={styles.root}>
-      <LinearGradient colors={Gradients.softGlow} style={styles.orbTop} />
-
+    <View style={styles.root}>
       <SafeAreaView style={styles.safeArea}>
         <KeyboardAvoidingView
           style={styles.flex}
@@ -105,7 +102,7 @@ export default function LoginScreen() {
               <Pressable
                 onPress={handleBack}
                 style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-                <Ionicons name="arrow-back" size={20} color={Palette.white} />
+                <Ionicons name="arrow-back" size={20} color={Palette.ink} />
               </Pressable>
 
               {/* Language Pill */}
@@ -130,9 +127,9 @@ export default function LoginScreen() {
             {/* Main Card */}
             <View style={styles.content}>
               <View style={styles.headerBlock}>
-                <LinearGradient colors={Gradients.brand} style={[styles.iconBadge, Shadows.glow]}>
-                  <Ionicons name="phone-portrait-outline" size={28} color={Palette.white} />
-                </LinearGradient>
+                <View style={[styles.iconBadge, Shadows.sm]}>
+                  <Ionicons name="phone-portrait-outline" size={26} color={Palette.white} />
+                </View>
 
                 <Text style={styles.title}>
                   {language === 'hi' ? 'मोबाइल नंबर दर्ज करें' : 'Enter your mobile number'}
@@ -152,17 +149,17 @@ export default function LoginScreen() {
                       onPress={() => dispatchOtp(lastLoginPhone)}
                       disabled={sendOtpMutation.isPending}
                       style={({ pressed }) => [styles.quickLoginMain, pressed && styles.pressed]}>
-                      <Ionicons name="flash" size={18} color={Palette.emerald400} />
+                      <Ionicons name="flash" size={18} color={Palette.spruce700} />
                       <View style={styles.flex}>
                         <Text style={styles.quickLoginLabel}>Quick log in with last number</Text>
                         <Text style={styles.quickLoginPhone}>
                           +91 {formatIndianPhone(lastLoginPhone)}
                         </Text>
                       </View>
-                      <Ionicons name="arrow-forward" size={18} color={Palette.emerald400} />
+                      <Ionicons name="arrow-forward" size={18} color={Palette.spruce900} />
                     </Pressable>
                     <Pressable onPress={() => clearLastLoginPhone()} style={styles.quickForgetBtn}>
-                      <Ionicons name="close" size={16} color={Palette.slate400} />
+                      <Ionicons name="close" size={15} color={Palette.inkSecondary} />
                     </Pressable>
                   </View>
                 ) : null}
@@ -180,7 +177,7 @@ export default function LoginScreen() {
 
                 {apiError ? (
                   <View style={styles.errorBanner}>
-                    <Ionicons name="alert-circle" size={18} color={Palette.rose500} />
+                    <Ionicons name="alert-circle" size={18} color={Palette.red500} />
                     <Text style={styles.errorBannerText}>{apiError}</Text>
                   </View>
                 ) : null}
@@ -190,13 +187,13 @@ export default function LoginScreen() {
                   onPress={handleSendOtp}
                   loading={sendOtpMutation.isPending}
                   disabled={phoneDigits.length !== 10}
-                  rightIcon={<Ionicons name="arrow-forward" size={20} color={Palette.white} />}
+                  rightIcon={<Ionicons name="arrow-forward" size={18} color={Palette.white} />}
                 />
               </GradientCard>
 
               {/* Trust Strip */}
               <View style={styles.trustRow}>
-                <Ionicons name="lock-closed" size={14} color={Palette.emerald400} />
+                <Ionicons name="lock-closed" size={14} color={Palette.spruce700} />
                 <Text style={styles.trustText}>
                   Protected by OTP-only login, device binding &amp; encrypted storage.
                 </Text>
@@ -207,25 +204,17 @@ export default function LoginScreen() {
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    position: 'relative',
+    backgroundColor: Palette.canvas,
   },
   flex: {
     flex: 1,
-  },
-  orbTop: {
-    position: 'absolute',
-    top: -120,
-    left: -90,
-    width: 320,
-    height: 320,
-    borderRadius: Radii.full,
   },
   safeArea: {
     flex: 1,
@@ -244,23 +233,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: Palette.glassWhite,
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   pressed: {
     opacity: 0.75,
   },
   langPill: {
     flexDirection: 'row',
-    backgroundColor: Palette.glassWhite,
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    borderColor: Palette.border,
     borderRadius: Radii.full,
     padding: 3,
     gap: 2,
@@ -271,12 +258,12 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
   },
   langOptionActive: {
-    backgroundColor: Palette.indigo600,
+    backgroundColor: Palette.spruce900,
   },
   langText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   langTextActive: {
     color: Palette.white,
@@ -288,20 +275,21 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   iconBadge: {
-    width: 56,
-    height: 56,
-    borderRadius: Radii.xl,
+    width: 52,
+    height: 52,
+    borderRadius: Radii.lg,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes['3xl'],
-    fontWeight: FontWeights.extrabold,
-    letterSpacing: -0.6,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
+    letterSpacing: -0.7,
   },
   subtitle: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.base,
     lineHeight: 23,
   },
@@ -313,18 +301,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
   errorBannerText: {
     flex: 1,
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   trustRow: {
     flexDirection: 'row',
@@ -333,7 +321,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   trustText: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   bottomSpacer: {
@@ -343,10 +331,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(52, 211, 153, 0.35)',
-    borderRadius: Radii.lg,
+    borderColor: Palette.spruceBorder,
+    borderRadius: Radii.md,
     paddingVertical: 10,
     paddingLeft: 12,
     paddingRight: 8,
@@ -358,21 +346,23 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   quickLoginLabel: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: 11,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   quickLoginPhone: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold,
     marginTop: 1,
   },
   quickForgetBtn: {
     width: 28,
     height: 28,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surface,
+    borderWidth: 1,
+    borderColor: Palette.border,
     alignItems: 'center',
     justifyContent: 'center',
   },

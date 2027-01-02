@@ -1,40 +1,40 @@
 :root {
   /* Fonts */
   --font-display:
-    Inter, 'Spline Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-rounded: 'SF Pro Rounded', ui-rounded, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 
-  /* ParkShare Brand Palette (CSS Variables) */
-  --ps-primary: #6366F1;
-  --ps-primary-dark: #4F46E5;
-  --ps-primary-light: #818CF8;
-  --ps-secondary: #7C3AED;
-  --ps-accent: #10B981;
-  --ps-accent-dark: #059669;
-  --ps-cyan: #06B6D4;
-  --ps-warning: #F59E0B;
-  --ps-danger: #EF4444;
+  /* ParkShare Brand Palette — Urban Slate & Forest Spruce */
+  --ps-primary: #14532D;
+  --ps-primary-dark: #0F3D22;
+  --ps-primary-light: #166534;
+  --ps-secondary: #0F766E;
+  --ps-accent: #15803D;
+  --ps-accent-dark: #14532D;
+  --ps-cyan: #0F766E;
+  --ps-warning: #B45309;
+  --ps-danger: #B91C1C;
 
   /* Neutrals */
-  --ps-bg-light: #F8FAFC;
+  --ps-bg-light: #F5F4F0;
   --ps-surface-light: #FFFFFF;
-  --ps-surface-muted-light: #F1F5F9;
-  --ps-border-light: #E2E8F0;
-  --ps-text-light: #0F172A;
-  --ps-text-secondary-light: #64748B;
+  --ps-surface-muted-light: #EFECE6;
+  --ps-border-light: #E5E3DC;
+  --ps-text-light: #141615;
+  --ps-text-secondary-light: #4B524E;
 
-  --ps-bg-dark: #090D16;
-  --ps-surface-dark: #111827;
-  --ps-surface-muted-dark: #1E293B;
-  --ps-border-dark: #334155;
-  --ps-text-dark: #F8FAFC;
-  --ps-text-secondary-dark: #94A3B8;
+  --ps-bg-dark: #0E1211;
+  --ps-surface-dark: #141918;
+  --ps-surface-muted-dark: #1A201E;
+  --ps-border-dark: #26302D;
+  --ps-text-dark: #E8ECEA;
+  --ps-text-secondary-dark: #B5BEB9;
 
   /* Gradients */
-  --ps-gradient-brand: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #7C3AED 100%);
-  --ps-gradient-hero: linear-gradient(160deg, #090D16 0%, #1E1B4B 55%, #312E81 100%);
-  --ps-gradient-emerald: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --ps-gradient-brand: linear-gradient(135deg, #14532D 0%, #166534 100%);
+  --ps-gradient-hero: linear-gradient(180deg, #F5F4F0 0%, #F5F4F0 100%);
+  --ps-gradient-emerald: linear-gradient(135deg, #15803D 0%, #14532D 100%);
 }

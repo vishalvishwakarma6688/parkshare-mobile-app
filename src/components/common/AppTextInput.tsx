@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputProps, View } from 'react-native';
-import { FontSizes, FontWeights, Palette, Radii, Spacing } from '@/constants';
+import { FontSizes, FontWeights, Palette, Radii, Spacing, FontFamilies } from '@/constants';
 
 interface AppTextInputProps extends TextInputProps {
   label?: string;
@@ -31,7 +31,7 @@ export function AppTextInput({
         {leftIcon}
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <TextInput
-          placeholderTextColor={Palette.slate400}
+          placeholderTextColor={Palette.inkMuted}
           style={[styles.input, style]}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -48,41 +48,41 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    color: Palette.slate200,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.72)',
-    borderRadius: Radii.lg,
+    backgroundColor: Palette.surface,
+    borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
     paddingHorizontal: Spacing.md,
-    height: 48,
+    height: 46,
     gap: 10,
   },
   inputBoxFocused: {
-    borderColor: Palette.indigo400,
+    borderColor: Palette.spruce900,
   },
   inputBoxError: {
     borderColor: Palette.red500,
   },
   prefix: {
-    color: Palette.slate200,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   input: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   error: {
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
 });

@@ -1,29 +1,60 @@
-import { DarkTheme, router, Stack, ThemeProvider, useSegments } from 'expo-router';
+import {
+  IBMPlexMono_400Regular,
+  IBMPlexMono_500Medium,
+  IBMPlexMono_600SemiBold,
+} from '@expo-google-fonts/ibm-plex-mono';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/plus-jakarta-sans';
+import { DefaultTheme, router, Stack, ThemeProvider, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import React, { useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import { Palette, ROUTES } from '@/constants';
+import { FontFamilies, Palette, ROUTES } from '@/constants';
 import { QueryProvider, SocketProvider } from '@/providers';
 import { useAuthStore } from '@/store';
 
 SplashScreen.preventAutoHideAsync();
-SystemUI.setBackgroundColorAsync(Palette.midnight).catch(() => undefined);
+SystemUI.setBackgroundColorAsync(Palette.canvas).catch(() => undefined);
 
 const NavigationTheme = {
-  ...DarkTheme,
+  ...DefaultTheme,
   colors: {
-    ...DarkTheme.colors,
-    background: Palette.midnight,
-    card: Palette.midnight,
-    border: Palette.slate800,
-    primary: Palette.indigo500,
-    text: Palette.white,
+    ...DefaultTheme.colors,
+    background: Palette.canvas,
+    card: Palette.surface,
+    border: Palette.border,
+    primary: Palette.spruce900,
+    text: Palette.ink,
+  },
+  fonts: {
+    regular: { fontFamily: FontFamilies.regular, fontWeight: '400' as const },
+    medium: { fontFamily: FontFamilies.medium, fontWeight: '500' as const },
+    bold: { fontFamily: FontFamilies.bold, fontWeight: '700' as const },
+    heavy: { fontFamily: FontFamilies.extrabold, fontWeight: '800' as const },
   },
 };
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+    IBMPlexMono_400Regular,
+    IBMPlexMono_500Medium,
+    IBMPlexMono_600SemiBold,
+  });
+  const fontsReady = fontsLoaded || Boolean(fontError);
+
   const hydrate = useAuthStore((state) => state.hydrate);
   const isHydrated = useAuthStore((state) => state.isHydrated);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -52,13 +83,13 @@ export default function RootLayout() {
   }, [isHydrated, isAuthenticated, user?.name, segments]);
 
   useEffect(() => {
-    if (isHydrated) {
+    if (isHydrated && fontsReady) {
       SplashScreen.hideAsync().catch(() => undefined);
     }
-  }, [isHydrated]);
+  }, [isHydrated, fontsReady]);
 
-  // Keep splash screen up until auth storage finishes hydrating (prevents Welcome screen flash)
-  if (!isHydrated) {
+  // Keep splash screen up until auth storage & fonts finish loading
+  if (!isHydrated || !fontsReady) {
     return <View style={styles.root} />;
   }
 
@@ -67,11 +98,11 @@ export default function RootLayout() {
       <ThemeProvider value={NavigationTheme}>
         <QueryProvider>
           <SocketProvider>
-            <StatusBar style="light" />
+            <StatusBar style="dark" />
             <Stack
               screenOptions={{
                 headerShown: false,
-                contentStyle: { backgroundColor: Palette.midnight },
+                contentStyle: { backgroundColor: Palette.canvas },
                 // Keep previous screen warm & prevent blank/black flash during back pop
                 freezeOnBlur: false,
                 // Smooth native transition across iOS & Android without fragment redraw flash
@@ -108,6 +139,6 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Palette.midnight,
+    backgroundColor: Palette.canvas,
   },
 });

@@ -25,6 +25,7 @@ import {
   ROUTES,
   SOCKET_EVENTS,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import { useBookingMessages, useSendBookingMessage } from '@/hooks';
 import { useAuthStore } from '@/store';
@@ -168,7 +169,7 @@ export default function BookingChatScreen() {
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={[styles.bubble, styles.bubbleMine]}>
-            <Text style={styles.msgText}>{item.body}</Text>
+            <Text style={styles.msgTextOther}>{item.body}</Text>
             <View style={styles.metaRow}>
               <Text style={styles.timeMine}>{formatDateTime(item.createdAt)}</Text>
               <Ionicons
@@ -181,7 +182,7 @@ export default function BookingChatScreen() {
         ) : (
           <View style={[styles.bubble, styles.bubbleOther]}>
             {item.sender?.name ? <Text style={styles.senderName}>{item.sender.name}</Text> : null}
-            <Text style={styles.msgText}>{item.body}</Text>
+            <Text style={styles.msgTextOther}>{item.body}</Text>
             <Text style={styles.timeOther}>{formatDateTime(item.createdAt)}</Text>
           </View>
         )}
@@ -197,7 +198,7 @@ export default function BookingChatScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.BOOKINGS))}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <View style={styles.titleRow}>
@@ -251,7 +252,7 @@ export default function BookingChatScreen() {
           <View style={styles.inputBar}>
             <TextInput
               placeholder="Write a message..."
-              placeholderTextColor={Palette.slate400}
+              placeholderTextColor={Palette.inkMuted}
               value={text}
               onChangeText={handleTextChange}
               style={styles.input}
@@ -287,25 +288,24 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.lg,
     paddingBottom: Spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
+    borderBottomColor: Palette.border,
+    backgroundColor: Palette.surface,
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  liveDot: { width: 8, height: 8, borderRadius: Radii.full, backgroundColor: Palette.slate500 },
-  liveDotOn: { backgroundColor: Palette.emerald400 },
-  headerSub: { color: Palette.slate400, fontSize: 11, marginTop: 1 },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  liveDot: { width: 8, height: 8, borderRadius: Radii.full, backgroundColor: Palette.borderStrong },
+  liveDotOn: { backgroundColor: Palette.spruce700 },
+  headerSub: { color: Palette.inkMuted, fontSize: 11, marginTop: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
-  mutedText: { color: Palette.slate400, fontSize: FontSizes.sm },
+  mutedText: { color: Palette.inkMuted, fontSize: FontSizes.sm },
   listContent: {
     flexGrow: 1,
     paddingHorizontal: Spacing.base,
@@ -319,9 +319,9 @@ const styles = StyleSheet.create({
     paddingVertical: 64,
     gap: 8,
   },
-  emptyTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
+  emptyTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   emptySub: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     textAlign: 'center',
     paddingHorizontal: 24,
@@ -339,18 +339,19 @@ const styles = StyleSheet.create({
   },
   bubbleMine: { borderBottomRightRadius: 4 },
   bubbleOther: {
-    backgroundColor: '#151C2F',
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     borderBottomLeftRadius: 4,
   },
-  senderName: { color: Palette.cyan400, fontSize: 11, fontWeight: FontWeights.bold },
+  senderName: { color: Palette.spruce900, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   msgText: { color: Palette.white, fontSize: FontSizes.sm, lineHeight: 20 },
+  msgTextOther: { color: Palette.ink, fontSize: FontSizes.sm, lineHeight: 20 },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 4 },
-  timeMine: { color: 'rgba(224, 231, 255, 0.78)', fontSize: 10 },
-  timeOther: { color: Palette.slate400, fontSize: 10, alignSelf: 'flex-end' },
+  timeMine: { color: 'rgba(255, 255, 255, 0.78)', fontSize: 10 },
+  timeOther: { color: Palette.inkMuted, fontSize: 10, alignSelf: 'flex-end' },
   typingBar: { paddingHorizontal: Spacing.base, paddingBottom: 6 },
-  typingText: { color: Palette.cyan400, fontSize: FontSizes.xs, fontStyle: 'italic' },
+  typingText: { color: Palette.spruce700, fontSize: FontSizes.xs, fontStyle: 'italic' },
   inputBar: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -358,27 +359,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.base,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
-    backgroundColor: '#090D16',
+    borderTopColor: Palette.border,
+    backgroundColor: Palette.surface,
   },
   input: {
     flex: 1,
     minHeight: 42,
     maxHeight: 110,
     borderRadius: Radii.xl,
-    backgroundColor: '#151C2F',
+    backgroundColor: Palette.surfaceSubtle,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
   },
   sendBtn: {
     width: 42,
     height: 42,
     borderRadius: Radii.full,
-    backgroundColor: Palette.indigo600,
+    backgroundColor: Palette.spruce900,
     alignItems: 'center',
     justifyContent: 'center',
   },

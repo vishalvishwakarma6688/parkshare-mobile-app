@@ -24,6 +24,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useCurrentLocation,
@@ -214,7 +215,7 @@ export default function HomeScreen() {
           router.push((isHostCard ? ROUTES.HOST_SPOT(spot.id) : ROUTES.SPOT_DETAIL(spot.id)) as Href)
         }
         style={({ pressed }) => [pressed && styles.pressed]}>
-        <GradientCard colors={['#151C2F', '#0F172A']} style={styles.spotCard}>
+        <GradientCard style={styles.spotCard}>
           <View style={styles.spotImageWrap}>
             {coverPhoto ? (
               <Image source={{ uri: coverPhoto }} style={styles.spotImage} contentFit="cover" />
@@ -323,13 +324,13 @@ export default function HomeScreen() {
             <Pressable
               onPress={() => router.push(`${ROUTES.BOOKINGS}?as=seeker` as Href)}
               style={styles.iconActionBtn}>
-              <Ionicons name="calendar-outline" size={20} color={Palette.white} />
+              <Ionicons name="calendar-outline" size={20} color={Palette.ink} />
             </Pressable>
 
             <Pressable
               onPress={() => router.push(ROUTES.NOTIFICATIONS as Href)}
               style={styles.iconActionBtn}>
-              <Ionicons name="notifications-outline" size={20} color={Palette.white} />
+              <Ionicons name="notifications-outline" size={20} color={Palette.ink} />
               {unreadCount > 0 ? (
                 <View style={styles.notifBadge}>
                   <Text style={styles.notifBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
@@ -340,7 +341,7 @@ export default function HomeScreen() {
             <Pressable
               onPress={() => router.push(ROUTES.PROFILE as Href)}
               style={styles.iconActionBtn}>
-              <Ionicons name="person-outline" size={20} color={Palette.slate200} />
+              <Ionicons name="person-outline" size={20} color={Palette.ink} />
             </Pressable>
           </View>
         </View>
@@ -394,8 +395,8 @@ export default function HomeScreen() {
             <>
               {/* Search Bar Card */}
               <Pressable onPress={() => router.push(ROUTES.SEARCH as Href)}>
-                <LinearGradient colors={['#1E293B', '#0F172A']} style={styles.searchBar}>
-                  <Ionicons name="search" size={18} color={Palette.indigo400} />
+                <View style={styles.searchBar}>
+                  <Ionicons name="search" size={18} color={Palette.spruce900} />
                   <Text
                     style={styles.searchPlaceholder}
                     numberOfLines={1}
@@ -405,7 +406,7 @@ export default function HomeScreen() {
                   <View style={styles.radiusBadge}>
                     <Text style={styles.radiusBadgeText}>{searchFilters.radius} km</Text>
                   </View>
-                </LinearGradient>
+                </View>
               </Pressable>
 
               {/* Radius Selector */}
@@ -466,7 +467,7 @@ export default function HomeScreen() {
               </View>
 
               {!userLocation ? (
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+                <GradientCard style={styles.emptyCard}>
                   <View style={styles.emptyIconCircle}>
                     <Ionicons name="locate-outline" size={30} color={Palette.cyan400} />
                   </View>
@@ -504,7 +505,7 @@ export default function HomeScreen() {
                   <Text style={styles.loadingText}>Finding safe parking nearby...</Text>
                 </View>
               ) : spots.length === 0 ? (
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+                <GradientCard style={styles.emptyCard}>
                   <View style={styles.emptyIconCircle}>
                     <Ionicons name="car-outline" size={30} color={Palette.indigo400} />
                   </View>
@@ -529,9 +530,9 @@ export default function HomeScreen() {
             </>
           ) : (
             <>
-              {/* Host Earnings Hero */}
+              {/* Host Earnings Hero — Obsidian Pine signature card */}
               <LinearGradient
-                colors={['#312E81', '#1E1B4B']}
+                colors={Gradients.cardRail}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.earningsCard}>
@@ -599,19 +600,19 @@ export default function HomeScreen() {
 
               {/* Analytics & Heatmap Shortcut */}
               <Pressable onPress={() => router.push(ROUTES.HOST_ANALYTICS as Href)}>
-                <GradientCard colors={['#151C2F', '#0F172A']} style={{ padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <GradientCard style={{ padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    <Ionicons name="analytics-outline" size={20} color={Palette.cyan400} />
+                    <Ionicons name="analytics-outline" size={20} color={Palette.spruce900} />
                     <View>
-                      <Text style={{ color: Palette.white, fontSize: 13, fontWeight: '700' }}>
+                      <Text style={{ color: Palette.ink, fontSize: 13, fontWeight: '700' }}>
                         Analytics &amp; Demand Heatmap
                       </Text>
-                      <Text style={{ color: Palette.slate400, fontSize: 11 }}>
+                      <Text style={{ color: Palette.inkMuted, fontSize: 11 }}>
                         Spot performance, badges &amp; peak area scores
                       </Text>
                     </View>
                   </View>
-                  <Ionicons name="chevron-forward" size={18} color={Palette.slate400} />
+                  <Ionicons name="chevron-forward" size={18} color={Palette.inkMuted} />
                 </GradientCard>
               </Pressable>
 
@@ -622,7 +623,7 @@ export default function HomeScreen() {
               </View>
 
               {mySpots.length === 0 ? (
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+                <GradientCard style={styles.emptyCard}>
                   <Ionicons name="home-outline" size={30} color={Palette.emerald400} />
                   <Text style={styles.emptyTitle}>No spots listed yet</Text>
                   <Text style={styles.emptySubtitle}>
@@ -659,9 +660,9 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   greeting: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes['2xl'],
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     letterSpacing: -0.4,
   },
   locationRow: {
@@ -673,30 +674,28 @@ const styles = StyleSheet.create({
   },
   locationText: {
     flexShrink: 1,
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   headerActions: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 2,
     flexShrink: 0,
   },
   iconActionBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 38,
+    height: 38,
+    borderRadius: Radii.full,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
   },
   notifBadge: {
     position: 'absolute',
-    top: -4,
-    right: -4,
+    top: 1,
+    right: 1,
     minWidth: 18,
     height: 18,
     borderRadius: Radii.full,
@@ -708,7 +707,7 @@ const styles = StyleSheet.create({
   notifBadgeText: {
     color: Palette.white,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   modeSwitchWrap: {
     paddingHorizontal: Spacing.base,
@@ -716,10 +715,10 @@ const styles = StyleSheet.create({
   },
   modeSwitch: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.xl,
+    backgroundColor: Palette.surfaceMuted,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: 4,
     gap: 4,
   },
@@ -729,19 +728,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
-    borderRadius: Radii.lg,
+    paddingVertical: 9,
+    borderRadius: Radii.md,
   },
   modeTabActive: {
-    backgroundColor: Palette.indigo600,
+    backgroundColor: Palette.spruce900,
   },
   modeTabActiveHost: {
-    backgroundColor: Palette.emerald600,
+    backgroundColor: Palette.spruce900,
   },
   modeTabText: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   modeTabTextActive: {
     color: Palette.white,
@@ -756,29 +755,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: Spacing.md,
-    height: 50,
-    borderRadius: Radii.xl,
+    height: 48,
+    borderRadius: Radii.lg,
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    overflow: 'hidden',
+    borderColor: Palette.borderStrong,
   },
   searchPlaceholder: {
     flex: 1,
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   radiusBadge: {
     flexShrink: 0,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(99, 102, 241, 0.22)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
   radiusBadgeText: {
-    color: Palette.indigo400,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   radiusRow: {
     flexDirection: 'row',
@@ -786,9 +787,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sectionHint: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   radiusPills: {
     flexDirection: 'row',
@@ -799,17 +800,17 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: Radii.full,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surface,
   },
   radiusPillActive: {
-    borderColor: Palette.indigo400,
-    backgroundColor: 'rgba(79, 70, 229, 0.3)',
+    borderColor: Palette.spruce900,
+    backgroundColor: Palette.spruce900,
   },
   radiusPillText: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   radiusPillTextActive: {
     color: Palette.white,
@@ -823,20 +824,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 14,
-    paddingVertical: 9,
+    paddingVertical: 8,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.78)',
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
   },
   filterChipActive: {
-    backgroundColor: Palette.indigo600,
-    borderColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   filterChipText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   filterChipTextActive: {
     color: Palette.white,
@@ -848,14 +849,14 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   sectionTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.lg,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   sectionCount: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   loadingWrap: {
     paddingVertical: 40,
@@ -863,7 +864,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   loadingText: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.sm,
   },
   emptyCard: {
@@ -876,17 +877,19 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(99, 102, 241, 0.16)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   emptySubtitle: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
     textAlign: 'center',
     lineHeight: 20,
@@ -931,7 +934,7 @@ const styles = StyleSheet.create({
   instantBadgeText: {
     color: Palette.white,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   spotBody: {
     padding: Spacing.base,
@@ -945,9 +948,9 @@ const styles = StyleSheet.create({
   },
   spotTitle: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   ratingRow: {
     flexDirection: 'row',
@@ -955,12 +958,12 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   ratingText: {
-    color: Palette.amber400,
+    color: Palette.amber500,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   spotAddress: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   spotFooter: {
@@ -980,31 +983,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radii.sm,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surfaceMuted,
   },
   evChip: {
-    backgroundColor: 'rgba(6, 182, 212, 0.16)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
   },
   metaChipText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   priceText: {
-    color: Palette.emerald400,
+    color: Palette.spruce900,
     fontSize: FontSizes.lg,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   priceUnit: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   earningsCard: {
-    borderRadius: Radii['2xl'],
+    borderRadius: Radii.xl,
     padding: Spacing.lg,
-    borderWidth: 1.5,
-    borderColor: Palette.indigo400,
+    borderWidth: 1,
+    borderColor: Palette.railBorder,
     gap: Spacing.lg,
     overflow: 'hidden',
   },
@@ -1015,14 +1020,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   earningsLabel: {
-    color: Palette.indigo100,
+    color: Palette.railMuted,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   earningsValue: {
     color: Palette.white,
     fontSize: FontSizes['3xl'],
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     marginTop: 2,
   },
   walletPill: {
@@ -1032,20 +1037,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.18)',
+    backgroundColor: 'rgba(34, 197, 94, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(52, 211, 153, 0.35)',
+    borderColor: 'rgba(74, 222, 128, 0.35)',
   },
   walletPillText: {
     color: Palette.emerald400,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   statsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.55)',
-    borderRadius: Radii.lg,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderRadius: Radii.md,
     paddingVertical: 12,
   },
   statBox: {
@@ -1056,15 +1061,15 @@ const styles = StyleSheet.create({
   statDivider: {
     width: 1,
     height: 28,
-    backgroundColor: Palette.slate700,
+    backgroundColor: Palette.railBorder,
   },
   statValue: {
     color: Palette.white,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   statLabel: {
-    color: Palette.slate400,
+    color: Palette.railMuted,
     fontSize: FontSizes.xs,
   },
   quickGrid: {
@@ -1080,14 +1085,14 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: Spacing.base,
     borderRadius: Radii.lg,
-    backgroundColor: '#151C2F',
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    borderColor: Palette.border,
   },
   quickTileLabel: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   pressed: {
     opacity: 0.85,

@@ -24,6 +24,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useAcceptBooking,
@@ -47,16 +48,16 @@ import { useAuthStore } from '@/store';
 import { formatDateTime, formatINR, getErrorMessage } from '@/utils';
 
 const STATUS_BADGE: Record<string, { bg: string; color: string; label: string }> = {
-  [BOOKING_STATUS.PENDING_PAYMENT]: { bg: 'rgba(245, 158, 11, 0.18)', color: Palette.amber400, label: 'Payment Pending' },
-  [BOOKING_STATUS.PENDING_HOST_APPROVAL]: { bg: 'rgba(245, 158, 11, 0.18)', color: Palette.amber400, label: 'Awaiting Host' },
-  [BOOKING_STATUS.CONFIRMED]: { bg: 'rgba(99, 102, 241, 0.22)', color: Palette.indigo400, label: 'Confirmed' },
-  [BOOKING_STATUS.CHECKED_IN]: { bg: 'rgba(6, 182, 212, 0.2)', color: Palette.cyan400, label: 'Parked' },
-  [BOOKING_STATUS.CHECKED_OUT]: { bg: 'rgba(139, 92, 246, 0.2)', color: Palette.indigo100, label: 'Checked Out' },
-  [BOOKING_STATUS.COMPLETED]: { bg: 'rgba(16, 185, 129, 0.18)', color: Palette.emerald400, label: 'Completed' },
-  [BOOKING_STATUS.CANCELLED_BY_SEEKER]: { bg: 'rgba(244, 63, 94, 0.18)', color: Palette.rose500, label: 'Cancelled' },
-  [BOOKING_STATUS.CANCELLED_BY_HOST]: { bg: 'rgba(244, 63, 94, 0.18)', color: Palette.rose500, label: 'Host Cancelled' },
-  [BOOKING_STATUS.EXPIRED]: { bg: 'rgba(148, 163, 184, 0.18)', color: Palette.slate400, label: 'Expired' },
-  [BOOKING_STATUS.DISPUTED]: { bg: 'rgba(244, 63, 94, 0.25)', color: Palette.rose500, label: 'Disputed' },
+  [BOOKING_STATUS.PENDING_PAYMENT]: { bg: Palette.amberSoft, color: Palette.amber500, label: 'Payment Pending' },
+  [BOOKING_STATUS.PENDING_HOST_APPROVAL]: { bg: Palette.amberSoft, color: Palette.amber500, label: 'Awaiting Host' },
+  [BOOKING_STATUS.CONFIRMED]: { bg: Palette.infoSoft, color: Palette.info, label: 'Confirmed' },
+  [BOOKING_STATUS.CHECKED_IN]: { bg: '#CCFBF1', color: Palette.teal, label: 'Parked' },
+  [BOOKING_STATUS.CHECKED_OUT]: { bg: Palette.surfaceMuted, color: Palette.inkSecondary, label: 'Checked Out' },
+  [BOOKING_STATUS.COMPLETED]: { bg: Palette.spruce50, color: Palette.spruce700, label: 'Completed' },
+  [BOOKING_STATUS.CANCELLED_BY_SEEKER]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Cancelled' },
+  [BOOKING_STATUS.CANCELLED_BY_HOST]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Host Cancelled' },
+  [BOOKING_STATUS.EXPIRED]: { bg: Palette.surfaceMuted, color: Palette.inkMuted, label: 'Expired' },
+  [BOOKING_STATUS.DISPUTED]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Disputed' },
 };
 
 const DISPUTE_REASONS = [
@@ -349,7 +350,7 @@ export default function BookingDetailScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.BOOKINGS))}
             style={({ pressed }) => [styles.iconBtn, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>{booking.bookingCode}</Text>
@@ -371,7 +372,7 @@ export default function BookingDetailScreen() {
             />
           }>
           {/* Spot & Schedule Summary */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.spotTitle}>{booking.spot?.title ?? 'Parking Spot'}</Text>
             {booking.spot?.address ? (
               <Text style={styles.subText}>
@@ -408,7 +409,7 @@ export default function BookingDetailScreen() {
           </GradientCard>
 
           {/* Driver & Vehicle Details */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Driver &amp; Vehicle</Text>
             {booking.seeker ? (
               <View style={styles.rowBetween}>
@@ -437,13 +438,13 @@ export default function BookingDetailScreen() {
             ) : null}
           </GradientCard>
 
-          {/* Digital Check-In Pass */}
+          {/* Digital Check-In Pass — Signature Obsidian Pine Card */}
           {canShowPass && passData ? (
-            <GradientCard colors={['#172554', '#0F172A']} style={styles.card}>
+            <GradientCard colors={Gradients.cardRail} style={styles.passCard}>
               <View style={styles.rowBetween}>
                 <View style={styles.inlineRow}>
-                  <Ionicons name="qr-code-outline" size={18} color={Palette.cyan400} />
-                  <Text style={styles.cardTitle}>Digital Gate Pass</Text>
+                  <Ionicons name="qr-code-outline" size={18} color={Palette.emerald400} />
+                  <Text style={styles.passCardTitle}>Digital Gate Pass</Text>
                 </View>
                 <Text style={styles.passCode}>OTP {passData.otp}</Text>
               </View>
@@ -585,7 +586,7 @@ export default function BookingDetailScreen() {
 
           {/* Extend Booking */}
           {isSeeker && (isConfirmed || isCheckedIn) ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               <View style={styles.inlineRow}>
                 <Ionicons name="time-outline" size={17} color={Palette.indigo400} />
                 <Text style={styles.cardTitle}>Extend Your Stay</Text>
@@ -605,7 +606,7 @@ export default function BookingDetailScreen() {
           ) : null}
 
           {/* GST Invoice Card */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Pressable
               onPress={() => setShowInvoice((prev) => !prev)}
               style={styles.rowBetween}>
@@ -676,7 +677,7 @@ export default function BookingDetailScreen() {
 
           {/* Review Section — Seeker only (spot owner cannot review their own listing) */}
           {isCompleted && isSeeker && !isHost ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+            <GradientCard style={styles.card}>
               {seekerReview ? (
                 <>
                   <View style={styles.rowBetween}>
@@ -730,7 +731,7 @@ export default function BookingDetailScreen() {
           ) : null}
 
           {/* Extra Tools: EV Charging, Dispute, Insurance Claim */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <Text style={styles.cardTitle}>Booking Tools</Text>
             <View style={styles.chipRow}>
               {booking.spot?.hasEv && (isCheckedIn || isCheckedOut || isCompleted) ? (
@@ -867,30 +868,30 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   iconBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: Radii.full },
-  statusText: { fontSize: 10, fontWeight: FontWeights.bold },
+  statusText: { fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
   card: { padding: Spacing.base, gap: 10 },
-  cardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  spotTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  subText: { color: Palette.slate400, fontSize: FontSizes.xs, lineHeight: 17 },
-  divider: { height: 1, backgroundColor: 'rgba(148, 163, 184, 0.16)', marginVertical: 2 },
+  passCard: { padding: Spacing.base, gap: 10, borderColor: Palette.railBorder },
+  passCardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  cardTitle: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  spotTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  subText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, lineHeight: 17 },
+  divider: { height: 1, backgroundColor: Palette.border, marginVertical: 2 },
   infoGrid: { flexDirection: 'row', gap: 12 },
   infoCol: { flex: 1, gap: 2 },
-  label: { color: Palette.slate400, fontSize: 10, fontWeight: FontWeights.semibold },
-  valueText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
-  highlightValue: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
+  label: { color: Palette.inkMuted, fontSize: 10, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  valueText: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  highlightValue: { color: Palette.spruce900, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   inlineRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   trustChip: {
@@ -900,9 +901,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    backgroundColor: Palette.spruce50,
   },
-  trustChipText: { color: Palette.emerald400, fontSize: 9, fontWeight: FontWeights.bold },
+  trustChipText: { color: Palette.spruce700, fontSize: 9, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   vehicleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   vehiclePill: {
     flexDirection: 'row',
@@ -911,23 +912,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.surfaceMuted,
   },
-  vehiclePlate: { color: Palette.cyan400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  passCode: { color: Palette.cyan400, fontSize: FontSizes.xs, fontWeight: FontWeights.extrabold },
+  vehiclePlate: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  passCode: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
   passBody: { alignItems: 'center', gap: 8, paddingVertical: 6 },
   otpBox: {
     alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 28,
-    borderRadius: Radii.lg,
-    backgroundColor: 'rgba(6, 182, 212, 0.12)',
+    borderRadius: Radii.md,
+    backgroundColor: 'rgba(34, 197, 94, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.35)',
+    borderColor: 'rgba(74, 222, 128, 0.35)',
   },
-  otpBig: { color: Palette.white, fontSize: 32, fontWeight: FontWeights.extrabold, letterSpacing: 8 },
-  otpHint: { color: Palette.slate300, fontSize: 11, marginTop: 4 },
-  tokenText: { color: Palette.slate400, fontSize: 10, fontFamily: 'monospace' },
+  otpBig: { color: Palette.white, fontSize: 32, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold, letterSpacing: 8 },
+  otpHint: { color: '#D1D8D4', fontSize: 11, marginTop: 4 },
+  tokenText: { color: Palette.railMuted, fontSize: 10, fontFamily: FontFamilies.mono },
   actionsWrap: { gap: 10 },
   dualRow: { flexDirection: 'row', gap: 8 },
   secondaryBtn: {
@@ -940,15 +941,15 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 12,
   },
-  emeraldFill: { backgroundColor: Palette.emerald600 },
-  indigoFill: { backgroundColor: Palette.indigo600 },
+  emeraldFill: { backgroundColor: Palette.spruce900 },
+  indigoFill: { backgroundColor: Palette.teal },
   dangerOutline: {
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
   },
-  btnWhiteText: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  dangerText: { color: Palette.rose500, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
+  btnWhiteText: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  dangerText: { color: Palette.red500, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chipBtn: {
@@ -958,23 +959,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
   },
-  chipBtnActive: { backgroundColor: 'rgba(99, 102, 241, 0.28)', borderColor: Palette.indigo400 },
-  chipBtnText: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  chipBtnActive: { backgroundColor: Palette.spruce50, borderColor: Palette.spruce900 },
+  chipBtnText: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   invoiceBody: { gap: 7, paddingTop: 4 },
-  monoSmall: { color: Palette.slate200, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  monoSmall: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   starRow: { flexDirection: 'row', gap: 8, paddingVertical: 4 },
   toolForm: { gap: 10, paddingTop: 6 },
   input: {
     height: 44,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     paddingHorizontal: 12,
     fontSize: FontSizes.xs,
   },
@@ -982,9 +983,9 @@ const styles = StyleSheet.create({
     minHeight: 72,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     padding: 12,
     fontSize: FontSizes.xs,
     textAlignVertical: 'top',
@@ -993,13 +994,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
   },
-  miniPillActive: { backgroundColor: Palette.indigo600, borderColor: Palette.indigo400 },
-  miniPillText: { color: Palette.slate200, fontSize: 10, fontWeight: FontWeights.semibold },
-  emptyTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.bold },
-  mutedText: { color: Palette.slate400, fontSize: FontSizes.sm },
+  miniPillActive: { backgroundColor: Palette.spruce900, borderColor: Palette.spruce900 },
+  miniPillText: { color: Palette.inkSecondary, fontSize: 10, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  emptyTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  mutedText: { color: Palette.inkMuted, fontSize: FontSizes.sm },
   pressed: { opacity: 0.8 },
 });

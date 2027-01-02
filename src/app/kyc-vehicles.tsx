@@ -26,6 +26,7 @@ import {
   Spacing,
   VALIDATION_REGEX,
   VEHICLE_TYPES,
+  FontFamilies,
 } from '@/constants';
 import {
   useAddVehicle,
@@ -58,9 +59,9 @@ const KYC_TYPE_OPTIONS: Array<{ value: KycRecord['type']; label: string }> = [
 ];
 
 const STATUS_STYLE: Record<KycRecord['status'], { bg: string; color: string; label: string }> = {
-  PENDING: { bg: 'rgba(245, 158, 11, 0.18)', color: Palette.amber400, label: 'Pending' },
-  APPROVED: { bg: 'rgba(16, 185, 129, 0.18)', color: Palette.emerald400, label: 'Approved' },
-  REJECTED: { bg: 'rgba(244, 63, 94, 0.18)', color: Palette.rose500, label: 'Rejected' },
+  PENDING: { bg: Palette.amberSoft, color: Palette.amber500, label: 'Pending' },
+  APPROVED: { bg: Palette.spruce50, color: Palette.spruce700, label: 'Approved' },
+  REJECTED: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Rejected' },
 };
 
 export default function KycVehiclesScreen() {
@@ -194,7 +195,7 @@ export default function KycVehiclesScreen() {
           <Pressable
             onPress={handleBack}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Vehicles &amp; KYC</Text>
@@ -251,17 +252,17 @@ export default function KycVehiclesScreen() {
                 {vehiclesQuery.isLoading ? (
                   <ActivityIndicator color={Palette.indigo400} style={{ marginVertical: 16 }} />
                 ) : vehicles.length === 0 ? (
-                  <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-                    <Ionicons name="car-outline" size={28} color={Palette.indigo400} />
+                  <GradientCard style={styles.emptyCard}>
+                    <Ionicons name="car-outline" size={28} color={Palette.spruce900} />
                     <Text style={styles.emptyText}>No vehicles added yet. Add one below to book spots.</Text>
                   </GradientCard>
                 ) : (
                   <View style={styles.list}>
                     {vehicles.map((v) => (
-                      <GradientCard key={v.id} colors={['#151C2F', '#0F172A']} style={styles.itemCard}>
+                      <GradientCard key={v.id} style={styles.itemCard}>
                         <View style={styles.itemRow}>
                           <View style={styles.itemIcon}>
-                            <Ionicons name="car-sport" size={20} color={Palette.cyan400} />
+                            <Ionicons name="car-sport" size={20} color={Palette.spruce900} />
                           </View>
                           <View style={styles.flex}>
                             <View style={styles.plateRow}>
@@ -288,7 +289,7 @@ export default function KycVehiclesScreen() {
                 )}
 
                 {/* Add Vehicle Form */}
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.formCard}>
+                <GradientCard style={styles.formCard}>
                   <Text style={styles.sectionTitle}>Add New Vehicle</Text>
 
                   <AppTextInput
@@ -369,9 +370,9 @@ export default function KycVehiclesScreen() {
               </>
             ) : (
               <>
-                {/* Trust Level Info Banner */}
+                {/* Trust Level Info Banner — Obsidian Pine */}
                 <LinearGradient
-                  colors={['#312E81', '#1E1B4B']}
+                  colors={Gradients.cardRail}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={styles.trustBanner}>
@@ -394,8 +395,8 @@ export default function KycVehiclesScreen() {
                 {kycQuery.isLoading ? (
                   <ActivityIndicator color={Palette.indigo400} style={{ marginVertical: 16 }} />
                 ) : kycRecords.length === 0 ? (
-                  <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-                    <Ionicons name="document-text-outline" size={28} color={Palette.emerald400} />
+                  <GradientCard style={styles.emptyCard}>
+                    <Ionicons name="document-text-outline" size={28} color={Palette.spruce700} />
                     <Text style={styles.emptyText}>No KYC documents submitted yet.</Text>
                   </GradientCard>
                 ) : (
@@ -403,10 +404,10 @@ export default function KycVehiclesScreen() {
                     {kycRecords.map((doc) => {
                       const badge = STATUS_STYLE[doc.status] ?? STATUS_STYLE.PENDING;
                       return (
-                        <GradientCard key={doc.id} colors={['#151C2F', '#0F172A']} style={styles.itemCard}>
+                        <GradientCard key={doc.id} style={styles.itemCard}>
                           <View style={styles.itemRow}>
                             <View style={styles.itemIcon}>
-                              <Ionicons name="document-outline" size={20} color={Palette.indigo400} />
+                              <Ionicons name="document-outline" size={20} color={Palette.spruce900} />
                             </View>
                             <View style={styles.flex}>
                               <Text style={styles.plateText}>{doc.type.replace(/_/g, ' ')}</Text>
@@ -430,7 +431,7 @@ export default function KycVehiclesScreen() {
                 )}
 
                 {/* Submit KYC Form */}
-                <GradientCard colors={['#151C2F', '#0F172A']} style={styles.formCard}>
+                <GradientCard style={styles.formCard}>
                   <Text style={styles.sectionTitle}>Submit Verification Document</Text>
 
                   <Text style={styles.fieldLabel}>Document Type</Text>
@@ -514,22 +515,20 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   headerTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   headerSub: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   trustPill: {
@@ -539,14 +538,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(52, 211, 153, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
   trustPillText: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   tabWrap: {
     paddingHorizontal: Spacing.base,
@@ -554,10 +553,10 @@ const styles = StyleSheet.create({
   },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.xl,
+    backgroundColor: Palette.surfaceMuted,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: 4,
     gap: 4,
   },
@@ -567,19 +566,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
-    borderRadius: Radii.lg,
+    paddingVertical: 9,
+    borderRadius: Radii.md,
   },
   tabBtnActive: {
-    backgroundColor: Palette.indigo600,
+    backgroundColor: Palette.spruce900,
   },
   tabBtnActiveKyc: {
-    backgroundColor: Palette.emerald600,
+    backgroundColor: Palette.spruce900,
   },
   tabText: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   tabTextActive: {
     color: Palette.white,
@@ -590,9 +589,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   sectionTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   list: {
     gap: 10,
@@ -609,7 +608,9 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.spruce50,
+    borderWidth: 1,
+    borderColor: Palette.spruceBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -619,17 +620,17 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   plateText: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   itemSub: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
     marginTop: 2,
   },
   rejectNote: {
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.xs,
     marginTop: 2,
   },
@@ -637,7 +638,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -647,7 +648,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.lg,
   },
   emptyText: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
     textAlign: 'center',
   },
@@ -657,9 +658,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   fieldLabel: {
-    color: Palette.slate200,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   row: {
     flexDirection: 'row',
@@ -677,22 +678,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
   },
   chipActive: {
-    backgroundColor: Palette.indigo600,
-    borderColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   chipActiveEmerald: {
-    backgroundColor: Palette.emerald600,
-    borderColor: Palette.emerald400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   chipText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   chipTextActive: {
     color: Palette.white,
@@ -700,8 +701,8 @@ const styles = StyleSheet.create({
   trustBanner: {
     borderRadius: Radii.xl,
     padding: Spacing.base,
-    borderWidth: 1.5,
-    borderColor: Palette.indigo400,
+    borderWidth: 1,
+    borderColor: Palette.railBorder,
     overflow: 'hidden',
   },
   trustBannerRow: {
@@ -712,10 +713,10 @@ const styles = StyleSheet.create({
   trustBannerTitle: {
     color: Palette.white,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   trustBannerSub: {
-    color: Palette.indigo100,
+    color: '#D1D8D4',
     fontSize: FontSizes.xs,
     lineHeight: 17,
     marginTop: 3,
@@ -727,10 +728,10 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   privacyHint: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: 11,
     lineHeight: 16,
   },
@@ -738,13 +739,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
+    borderWidth: 1,
+    borderColor: Palette.dangerBorder,
     borderRadius: Radii.md,
     padding: 10,
   },
   errorBannerText: {
     flex: 1,
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.xs,
   },
   pressed: {

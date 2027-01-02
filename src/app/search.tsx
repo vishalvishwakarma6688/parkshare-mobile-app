@@ -27,6 +27,7 @@ import {
   Spacing,
   SPOT_TYPES,
   VEHICLE_TYPES,
+  FontFamilies,
 } from '@/constants';
 import { useCreateWaitlist, useCurrentLocation, useSearchSpots } from '@/hooks';
 import { useAppStore } from '@/store';
@@ -181,7 +182,7 @@ export default function SearchScreen() {
         key={spot.id}
         onPress={() => router.push(ROUTES.SPOT_DETAIL(spot.id) as Href)}
         style={({ pressed }) => [pressed && styles.pressed]}>
-        <GradientCard colors={['#151C2F', '#0F172A']} style={styles.spotCard}>
+        <GradientCard style={styles.spotCard}>
           <View style={styles.spotRow}>
             <View style={styles.thumbWrap}>
               {coverPhoto ? (
@@ -255,14 +256,14 @@ export default function SearchScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
 
           <View style={styles.searchBox}>
-            <Ionicons name="search" size={18} color={Palette.indigo400} />
+            <Ionicons name="search" size={18} color={Palette.spruce900} />
             <TextInput
               placeholder="Search area, society, landmark..."
-              placeholderTextColor={Palette.slate400}
+              placeholderTextColor={Palette.inkMuted}
               value={keyword}
               onChangeText={setKeyword}
               style={styles.searchInput}
@@ -270,7 +271,7 @@ export default function SearchScreen() {
             />
             {keyword ? (
               <Pressable onPress={() => setKeyword('')}>
-                <Ionicons name="close-circle" size={18} color={Palette.slate400} />
+                <Ionicons name="close-circle" size={18} color={Palette.inkMuted} />
               </Pressable>
             ) : null}
           </View>
@@ -278,7 +279,11 @@ export default function SearchScreen() {
           <Pressable
             onPress={() => setShowFilters((prev) => !prev)}
             style={[styles.filterToggleBtn, activeFilterCount > 0 && styles.filterToggleActive]}>
-            <Ionicons name="options-outline" size={20} color={Palette.white} />
+            <Ionicons
+              name="options-outline"
+              size={20}
+              color={activeFilterCount > 0 ? Palette.white : Palette.ink}
+            />
             {activeFilterCount > 0 ? (
               <View style={styles.filterBadge}>
                 <Text style={styles.filterBadgeText}>{activeFilterCount}</Text>
@@ -328,7 +333,7 @@ export default function SearchScreen() {
           }>
           {/* Filter Panel */}
           {showFilters ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.filterCard}>
+            <GradientCard style={styles.filterCard}>
               <View style={styles.rowBetween}>
                 <Text style={styles.filterTitle}>Filters</Text>
                 <Pressable onPress={resetSearchFilters}>
@@ -433,7 +438,7 @@ export default function SearchScreen() {
               <Text style={styles.mutedText}>Searching parking spots...</Text>
             </View>
           ) : filteredSpots.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+            <GradientCard style={styles.emptyCard}>
               <Ionicons name="search-outline" size={32} color={Palette.indigo400} />
               <Text style={styles.emptyTitle}>No matching spots found</Text>
               <Text style={styles.emptySub}>
@@ -471,14 +476,12 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.sm,
   },
   backButton: {
-    width: 42,
-    height: 44,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 40,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   searchBox: {
     flex: 1,
@@ -487,31 +490,27 @@ const styles = StyleSheet.create({
     gap: 8,
     height: 44,
     paddingHorizontal: 12,
-    borderRadius: Radii.lg,
-    backgroundColor: '#151C2F',
+    borderRadius: Radii.md,
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
   },
   searchInput: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   filterToggleBtn: {
-    width: 42,
-    height: 44,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 38,
+    height: 40,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
   },
   filterToggleActive: {
-    backgroundColor: Palette.indigo600,
-    borderColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
   },
   filterBadge: {
     position: 'absolute',
@@ -520,12 +519,12 @@ const styles = StyleSheet.create({
     minWidth: 17,
     height: 17,
     borderRadius: Radii.full,
-    backgroundColor: Palette.emerald500,
+    backgroundColor: Palette.spruce700,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  filterBadgeText: { color: Palette.white, fontSize: 10, fontWeight: FontWeights.bold },
+  filterBadgeText: { color: Palette.white, fontSize: 10, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   locStrip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -535,7 +534,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.sm,
   },
   locLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 5 },
-  locText: { color: Palette.slate300, fontSize: FontSizes.xs, fontWeight: FontWeights.medium },
+  locText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium},
   gpsChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -543,20 +542,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
-  gpsChipText: { color: Palette.cyan400, fontSize: 11, fontWeight: FontWeights.bold },
+  gpsChipText: { color: Palette.spruce900, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   scrollContent: {
     paddingHorizontal: Spacing.base,
     paddingBottom: Spacing['2xl'],
     gap: Spacing.md,
   },
   filterCard: { padding: Spacing.md, gap: 10 },
-  filterTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
-  resetText: { color: Palette.indigo400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  groupLabel: { color: Palette.slate400, fontSize: 11, fontWeight: FontWeights.semibold, marginTop: 2 },
+  filterTitle: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  resetText: { color: Palette.spruce900, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  groupLabel: { color: Palette.inkMuted, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold, marginTop: 2 },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   chip: {
     flexDirection: 'row',
@@ -565,22 +564,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Palette.surfaceMuted,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
   },
-  chipActive: { backgroundColor: Palette.indigo600, borderColor: Palette.indigo400 },
-  chipActiveEv: { backgroundColor: Palette.cyan500, borderColor: Palette.cyan400 },
-  chipText: { color: Palette.slate300, fontSize: 11, fontWeight: FontWeights.semibold },
+  chipActive: { backgroundColor: Palette.spruce900, borderColor: Palette.spruce900 },
+  chipActiveEv: { backgroundColor: Palette.teal, borderColor: Palette.teal },
+  chipText: { color: Palette.inkSecondary, fontSize: 11, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
   chipTextActive: { color: Palette.white },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  sectionTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  countText: { color: Palette.slate400, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold },
+  sectionTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  countText: { color: Palette.inkMuted, fontSize: FontSizes.xs, fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
   centerState: { paddingVertical: 40, alignItems: 'center', gap: 10 },
-  mutedText: { color: Palette.slate400, fontSize: FontSizes.sm },
+  mutedText: { color: Palette.inkMuted, fontSize: FontSizes.sm },
   emptyCard: { alignItems: 'center', gap: 10, paddingVertical: Spacing.xl, paddingHorizontal: Spacing.base },
-  emptyTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
-  emptySub: { color: Palette.slate400, fontSize: FontSizes.xs, textAlign: 'center', lineHeight: 18 },
+  emptyTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  emptySub: { color: Palette.inkSecondary, fontSize: FontSizes.xs, textAlign: 'center', lineHeight: 18 },
   emptyBtn: { alignSelf: 'stretch', marginTop: 4 },
   list: { gap: 10 },
   spotCard: { padding: Spacing.md },
@@ -599,10 +598,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  spotTitle: { flex: 1, color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
+  spotTitle: { flex: 1, color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  ratingText: { color: Palette.amber400, fontSize: 11, fontWeight: FontWeights.bold },
-  spotSub: { color: Palette.slate400, fontSize: 11, marginTop: 2 },
+  ratingText: { color: Palette.amber500, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  spotSub: { color: Palette.inkMuted, fontSize: 11, marginTop: 2 },
   cardFooter: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -618,11 +617,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: Radii.sm,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Palette.surfaceMuted,
   },
-  evMiniChip: { backgroundColor: 'rgba(6, 182, 212, 0.16)' },
-  miniChipText: { color: Palette.slate300, fontSize: 9, fontWeight: FontWeights.bold },
-  priceText: { color: Palette.emerald400, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold },
-  priceUnit: { color: Palette.slate400, fontSize: 10, fontWeight: FontWeights.medium },
+  evMiniChip: { backgroundColor: Palette.spruce50, borderWidth: 1, borderColor: Palette.spruceBorder },
+  miniChipText: { color: Palette.inkSecondary, fontSize: 9, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  priceText: { color: Palette.spruce900, fontSize: FontSizes.base, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  priceUnit: { color: Palette.inkMuted, fontSize: 10, fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium},
   pressed: { opacity: 0.85 },
 });

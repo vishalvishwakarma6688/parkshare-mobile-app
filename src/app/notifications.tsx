@@ -21,6 +21,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useMarkAllNotificationsRead,
@@ -34,21 +35,21 @@ const getNotificationIcon = (
   type: string
 ): { icon: keyof typeof Ionicons.glyphMap; color: string; bg: string } => {
   if (type.includes('PAYOUT') || type.includes('REFERRAL')) {
-    return { icon: 'wallet', color: Palette.emerald400, bg: 'rgba(16, 185, 129, 0.16)' };
+    return { icon: 'wallet', color: Palette.spruce700, bg: Palette.spruce50 };
   }
   if (type.includes('SOS') || type.includes('OVERSTAY') || type.includes('DISPUTE')) {
-    return { icon: 'warning', color: Palette.rose500, bg: 'rgba(244, 63, 94, 0.16)' };
+    return { icon: 'warning', color: Palette.red500, bg: Palette.dangerSoft };
   }
   if (type.includes('KYC') || type.includes('LISTING')) {
-    return { icon: 'shield-checkmark', color: Palette.cyan400, bg: 'rgba(6, 182, 212, 0.16)' };
+    return { icon: 'shield-checkmark', color: Palette.teal, bg: '#F0FDFA' };
   }
   if (type.includes('WAITLIST')) {
-    return { icon: 'location', color: Palette.amber400, bg: 'rgba(245, 158, 11, 0.16)' };
+    return { icon: 'location', color: Palette.amber500, bg: Palette.amberSoft };
   }
   if (type.includes('BOOKING') || type.includes('REMINDER') || type.includes('MONTHLY_PASS')) {
-    return { icon: 'calendar', color: Palette.indigo400, bg: 'rgba(99, 102, 241, 0.18)' };
+    return { icon: 'calendar', color: Palette.spruce900, bg: Palette.spruce50 };
   }
-  return { icon: 'notifications', color: Palette.slate200, bg: 'rgba(255, 255, 255, 0.08)' };
+  return { icon: 'notifications', color: Palette.inkSecondary, bg: Palette.surfaceMuted };
 };
 
 export default function NotificationsScreen() {
@@ -96,7 +97,7 @@ export default function NotificationsScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Notifications</Text>
@@ -148,8 +149,8 @@ export default function NotificationsScreen() {
               <Text style={styles.mutedText}>Loading notifications...</Text>
             </View>
           ) : items.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
-              <Ionicons name="notifications-off-outline" size={32} color={Palette.indigo400} />
+            <GradientCard style={styles.emptyCard}>
+              <Ionicons name="notifications-off-outline" size={32} color={Palette.spruce900} />
               <Text style={styles.emptyTitle}>
                 {unreadOnly ? 'No unread notifications' : 'No notifications yet'}
               </Text>
@@ -167,9 +168,7 @@ export default function NotificationsScreen() {
                     key={item.id}
                     onPress={() => handlePressItem(item)}
                     style={({ pressed }) => [pressed && styles.pressed]}>
-                    <GradientCard
-                      colors={isUnread ? ['#1E224A', '#111827'] : ['#151C2F', '#0F172A']}
-                      style={isUnread ? styles.cardUnread : styles.card}>
+                    <GradientCard style={isUnread ? styles.cardUnread : styles.card}>
                       <View style={styles.row}>
                         <View style={[styles.iconBox, { backgroundColor: visual.bg }]}>
                           <Ionicons name={visual.icon} size={19} color={visual.color} />
@@ -210,33 +209,31 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   headerTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   markAllBtn: {
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(129, 140, 248, 0.4)',
+    borderColor: Palette.spruceBorder,
   },
   markAllText: {
-    color: Palette.indigo100,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   filterWrap: {
     paddingHorizontal: Spacing.base,
@@ -244,21 +241,21 @@ const styles = StyleSheet.create({
   },
   filterBar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.xl,
+    backgroundColor: Palette.surfaceMuted,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: 4,
     gap: 4,
   },
   filterBtn: {
     flex: 1,
     paddingVertical: 8,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.md,
     alignItems: 'center',
   },
-  filterBtnActive: { backgroundColor: Palette.indigo600 },
-  filterText: { color: Palette.slate400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  filterBtnActive: { backgroundColor: Palette.spruce900 },
+  filterText: { color: Palette.inkSecondary, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   filterTextActive: { color: Palette.white },
   scrollContent: {
     paddingHorizontal: Spacing.base,
@@ -266,7 +263,7 @@ const styles = StyleSheet.create({
   },
   list: { gap: 10 },
   card: { padding: Spacing.md },
-  cardUnread: { padding: Spacing.md, borderColor: Palette.indigo400 },
+  cardUnread: { padding: Spacing.md, borderColor: Palette.spruce900, backgroundColor: Palette.spruce50 },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   iconBox: {
     width: 40,
@@ -284,25 +281,25 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   unreadDot: {
     width: 8,
     height: 8,
     borderRadius: Radii.full,
-    backgroundColor: Palette.emerald400,
+    backgroundColor: Palette.spruce700,
     flexShrink: 0,
   },
   body: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     lineHeight: 18,
     marginTop: 2,
   },
   time: {
-    color: Palette.slate500,
+    color: Palette.inkMuted,
     fontSize: 10,
     marginTop: 5,
   },
@@ -311,15 +308,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  mutedText: { color: Palette.slate400, fontSize: FontSizes.sm },
+  mutedText: { color: Palette.inkMuted, fontSize: FontSizes.sm },
   emptyCard: {
     alignItems: 'center',
     gap: 8,
     paddingVertical: Spacing.xl,
   },
-  emptyTitle: { color: Palette.white, fontSize: FontSizes.base, fontWeight: FontWeights.bold },
+  emptyTitle: { color: Palette.ink, fontSize: FontSizes.base, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   emptySub: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     textAlign: 'center',
     lineHeight: 18,

@@ -23,6 +23,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useAcceptBooking,
@@ -41,16 +42,16 @@ import { formatDateTime, formatINR, getErrorMessage } from '@/utils';
 type ViewRole = 'seeker' | 'host';
 
 const STATUS_BADGE: Record<string, { bg: string; color: string; label: string }> = {
-  [BOOKING_STATUS.PENDING_PAYMENT]: { bg: 'rgba(245, 158, 11, 0.18)', color: Palette.amber400, label: 'Payment Pending' },
-  [BOOKING_STATUS.PENDING_HOST_APPROVAL]: { bg: 'rgba(245, 158, 11, 0.18)', color: Palette.amber400, label: 'Awaiting Host' },
-  [BOOKING_STATUS.CONFIRMED]: { bg: 'rgba(99, 102, 241, 0.22)', color: Palette.indigo400, label: 'Confirmed' },
-  [BOOKING_STATUS.CHECKED_IN]: { bg: 'rgba(6, 182, 212, 0.2)', color: Palette.cyan400, label: 'Parked' },
-  [BOOKING_STATUS.CHECKED_OUT]: { bg: 'rgba(139, 92, 246, 0.2)', color: Palette.indigo100, label: 'Checked Out' },
-  [BOOKING_STATUS.COMPLETED]: { bg: 'rgba(16, 185, 129, 0.18)', color: Palette.emerald400, label: 'Completed' },
-  [BOOKING_STATUS.CANCELLED_BY_SEEKER]: { bg: 'rgba(244, 63, 94, 0.18)', color: Palette.rose500, label: 'Cancelled' },
-  [BOOKING_STATUS.CANCELLED_BY_HOST]: { bg: 'rgba(244, 63, 94, 0.18)', color: Palette.rose500, label: 'Host Cancelled' },
-  [BOOKING_STATUS.EXPIRED]: { bg: 'rgba(148, 163, 184, 0.18)', color: Palette.slate400, label: 'Expired' },
-  [BOOKING_STATUS.DISPUTED]: { bg: 'rgba(244, 63, 94, 0.25)', color: Palette.rose500, label: 'Disputed' },
+  [BOOKING_STATUS.PENDING_PAYMENT]: { bg: Palette.amberSoft, color: Palette.amber500, label: 'Payment Pending' },
+  [BOOKING_STATUS.PENDING_HOST_APPROVAL]: { bg: Palette.amberSoft, color: Palette.amber500, label: 'Awaiting Host' },
+  [BOOKING_STATUS.CONFIRMED]: { bg: Palette.infoSoft, color: Palette.info, label: 'Confirmed' },
+  [BOOKING_STATUS.CHECKED_IN]: { bg: '#CCFBF1', color: Palette.teal, label: 'Parked' },
+  [BOOKING_STATUS.CHECKED_OUT]: { bg: Palette.surfaceMuted, color: Palette.inkSecondary, label: 'Checked Out' },
+  [BOOKING_STATUS.COMPLETED]: { bg: Palette.spruce50, color: Palette.spruce700, label: 'Completed' },
+  [BOOKING_STATUS.CANCELLED_BY_SEEKER]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Cancelled' },
+  [BOOKING_STATUS.CANCELLED_BY_HOST]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Host Cancelled' },
+  [BOOKING_STATUS.EXPIRED]: { bg: Palette.surfaceMuted, color: Palette.inkMuted, label: 'Expired' },
+  [BOOKING_STATUS.DISPUTED]: { bg: Palette.dangerSoft, color: Palette.red500, label: 'Disputed' },
 };
 
 const FILTER_CHIPS: Array<{ key: string; label: string; status?: string }> = [
@@ -218,7 +219,7 @@ export default function BookingsScreen() {
     const isCheckedOut = booking.status === BOOKING_STATUS.CHECKED_OUT;
 
     return (
-      <GradientCard key={booking.id} colors={['#151C2F', '#0F172A']} style={styles.bookingCard}>
+      <GradientCard key={booking.id} style={styles.bookingCard}>
         <Pressable
           onPress={() => router.push(ROUTES.BOOKING_DETAIL(booking.id) as Href)}
           style={({ pressed }) => [pressed && styles.pressed, { gap: 10 }]}>
@@ -319,7 +320,7 @@ export default function BookingsScreen() {
               )
             }
             style={[styles.actionBtn, styles.btnChat]}>
-            <Ionicons name="chatbubble-outline" size={15} color={Palette.indigo100} />
+            <Ionicons name="chatbubble-outline" size={15} color={Palette.spruce900} />
             <Text style={styles.chatBtnText}>Chat</Text>
           </Pressable>
 
@@ -399,7 +400,7 @@ export default function BookingsScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.HOME))}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>My Bookings</Text>
@@ -473,7 +474,7 @@ export default function BookingsScreen() {
               <Text style={styles.mutedText}>Loading bookings...</Text>
             </View>
           ) : bookings.length === 0 ? (
-            <GradientCard colors={['#151C2F', '#0F172A']} style={styles.emptyCard}>
+            <GradientCard style={styles.emptyCard}>
               <Ionicons name="calendar-outline" size={32} color={Palette.indigo400} />
               <Text style={styles.emptyTitle}>
                 {viewRole === 'host' ? 'No booking requests yet' : 'No bookings found'}
@@ -506,22 +507,20 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
   headerTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xl,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   headerSub: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   switchWrap: {
@@ -530,10 +529,10 @@ const styles = StyleSheet.create({
   },
   switchBar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: Radii.xl,
+    backgroundColor: Palette.surfaceMuted,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.border,
     padding: 4,
     gap: 4,
   },
@@ -543,15 +542,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
-    borderRadius: Radii.lg,
+    paddingVertical: 9,
+    borderRadius: Radii.md,
   },
-  switchTabActive: { backgroundColor: Palette.indigo600 },
-  switchTabActiveHost: { backgroundColor: Palette.emerald600 },
+  switchTabActive: { backgroundColor: Palette.spruce900 },
+  switchTabActiveHost: { backgroundColor: Palette.spruce900 },
   switchText: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   switchTextActive: { color: Palette.white },
   chipsScroll: { flexGrow: 0, marginBottom: Spacing.sm },
@@ -564,18 +563,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     paddingVertical: 7,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(15, 23, 42, 0.78)',
+    backgroundColor: Palette.surface,
     borderWidth: 1,
-    borderColor: Palette.slate700,
+    borderColor: Palette.borderStrong,
   },
   chipActive: {
-    backgroundColor: Palette.indigo600,
-    borderColor: Palette.indigo400,
+    backgroundColor: Palette.spruce900,
+    borderColor: Palette.spruce900,
   },
   chipText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.semibold,
+    fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold
   },
   chipTextActive: { color: Palette.white },
   scrollContent: {
@@ -594,9 +593,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   codeText: {
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold,
     letterSpacing: 0.4,
   },
   statusBadge: {
@@ -606,15 +605,15 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 10,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   spotTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   metaText: {
-    color: Palette.slate400,
+    color: Palette.inkMuted,
     fontSize: FontSizes.xs,
   },
   infoFooter: {
@@ -630,42 +629,42 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(6, 182, 212, 0.14)',
+    backgroundColor: Palette.surfaceMuted,
   },
   vehicleText: {
-    color: Palette.cyan400,
+    color: Palette.ink,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   amountCol: { alignItems: 'flex-end' },
-  amountLabel: { color: Palette.slate400, fontSize: 10 },
+  amountLabel: { color: Palette.inkMuted, fontSize: 10 },
   amountValue: {
-    color: Palette.emerald400,
+    color: Palette.spruce900,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold
   },
   otpStrip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(6, 182, 212, 0.12)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.3)',
+    borderColor: Palette.spruceBorder,
     borderRadius: Radii.md,
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
-  otpLabel: { color: Palette.slate200, fontSize: FontSizes.xs },
+  otpLabel: { color: Palette.inkSecondary, fontSize: FontSizes.xs },
   otpCode: {
-    color: Palette.cyan400,
+    color: Palette.spruce900,
     fontSize: FontSizes.sm,
-    fontWeight: FontWeights.extrabold,
+    fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold,
     letterSpacing: 1.5,
   },
   reviewBox: {
-    backgroundColor: 'rgba(15, 23, 42, 0.72)',
+    backgroundColor: Palette.surfaceSubtle,
     borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.18)',
+    borderColor: Palette.border,
     borderRadius: Radii.md,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -685,9 +684,9 @@ const styles = StyleSheet.create({
   },
   reviewName: {
     flex: 1,
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   trustChip: {
     flexDirection: 'row',
@@ -696,12 +695,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    backgroundColor: Palette.spruce50,
   },
   trustChipText: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: 9,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   reviewVehicleRow: {
     flexDirection: 'row',
@@ -710,9 +709,9 @@ const styles = StyleSheet.create({
   },
   reviewVehicleText: {
     flex: 1,
-    color: Palette.slate300,
+    color: Palette.inkSecondary,
     fontSize: 11,
-    fontWeight: FontWeights.medium,
+    fontWeight: FontWeights.medium, fontFamily: FontFamilies.medium
   },
   rcVerifiedChip: {
     flexDirection: 'row',
@@ -721,12 +720,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: Radii.full,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    backgroundColor: Palette.spruce50,
   },
   rcVerifiedText: {
-    color: Palette.emerald400,
+    color: Palette.spruce700,
     fontSize: 9,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   actionRow: {
     flexDirection: 'row',
@@ -747,52 +746,52 @@ const styles = StyleSheet.create({
   btnWide: {
     flex: 2.2,
   },
-  btnPrimary: { backgroundColor: Palette.emerald600 },
-  btnIndigo: { backgroundColor: Palette.indigo600 },
+  btnPrimary: { backgroundColor: Palette.spruce900 },
+  btnIndigo: { backgroundColor: Palette.teal },
   btnChat: {
     flex: 0.75,
-    backgroundColor: 'rgba(99, 102, 241, 0.16)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(129, 140, 248, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
   chatBtnText: {
-    color: Palette.indigo100,
+    color: Palette.spruce900,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   btnGhostDanger: {
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.32)',
+    borderColor: Palette.dangerBorder,
   },
   actionBtnText: {
     color: Palette.white,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   dangerText: {
-    color: Palette.rose500,
+    color: Palette.red500,
     fontSize: FontSizes.xs,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   centerState: {
     paddingVertical: 48,
     alignItems: 'center',
     gap: 12,
   },
-  mutedText: { color: Palette.slate400, fontSize: FontSizes.sm },
+  mutedText: { color: Palette.inkMuted, fontSize: FontSizes.sm },
   emptyCard: {
     alignItems: 'center',
     gap: 8,
     paddingVertical: Spacing.xl,
   },
   emptyTitle: {
-    color: Palette.white,
+    color: Palette.ink,
     fontSize: FontSizes.base,
-    fontWeight: FontWeights.bold,
+    fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold
   },
   emptySub: {
-    color: Palette.slate400,
+    color: Palette.inkSecondary,
     fontSize: FontSizes.xs,
     textAlign: 'center',
     lineHeight: 18,

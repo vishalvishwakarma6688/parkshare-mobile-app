@@ -23,6 +23,7 @@ import {
   Radii,
   ROUTES,
   Spacing,
+  FontFamilies,
 } from '@/constants';
 import {
   useBlocks,
@@ -133,7 +134,7 @@ export default function SecurityScreen() {
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace(ROUTES.PROFILE))}
             style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={20} color={Palette.white} />
+            <Ionicons name="arrow-back" size={20} color={Palette.ink} />
           </Pressable>
           <View style={styles.flex}>
             <Text style={styles.headerTitle}>Security &amp; Account</Text>
@@ -143,9 +144,9 @@ export default function SecurityScreen() {
 
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           {/* Change Phone Number */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <View style={styles.inlineRow}>
-              <Ionicons name="call-outline" size={17} color={Palette.cyan400} />
+              <Ionicons name="call-outline" size={17} color={Palette.spruce900} />
               <Text style={styles.cardTitle}>Change Phone Number</Text>
             </View>
             <Text style={styles.subText}>Current: {user?.phone ?? '—'}</Text>
@@ -200,10 +201,10 @@ export default function SecurityScreen() {
           </GradientCard>
 
           {/* Active Devices */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <View style={styles.rowBetween}>
               <View style={styles.inlineRow}>
-                <Ionicons name="phone-portrait-outline" size={17} color={Palette.indigo400} />
+                <Ionicons name="phone-portrait-outline" size={17} color={Palette.spruce900} />
                 <Text style={styles.cardTitle}>Active Devices ({devices.length})</Text>
               </View>
               <Pressable onPress={handleSignOutAll}>
@@ -234,9 +235,9 @@ export default function SecurityScreen() {
           </GradientCard>
 
           {/* Blocked Users */}
-          <GradientCard colors={['#151C2F', '#0F172A']} style={styles.card}>
+          <GradientCard style={styles.card}>
             <View style={styles.inlineRow}>
-              <Ionicons name="ban-outline" size={17} color={Palette.rose500} />
+              <Ionicons name="ban-outline" size={17} color={Palette.red500} />
               <Text style={styles.cardTitle}>Blocked Users ({blocks.length})</Text>
             </View>
 
@@ -279,63 +280,61 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radii.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: Palette.glassBorder,
+    width: 36,
+    height: 36,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginLeft: -6,
   },
-  headerTitle: { color: Palette.white, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold },
-  headerSub: { color: Palette.slate400, fontSize: FontSizes.xs },
+  headerTitle: { color: Palette.ink, fontSize: FontSizes.lg, fontWeight: FontWeights.extrabold, fontFamily: FontFamilies.extrabold},
+  headerSub: { color: Palette.inkMuted, fontSize: FontSizes.xs },
   scrollContent: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'], gap: Spacing.md },
   card: { padding: Spacing.base, gap: 10 },
-  cardTitle: { color: Palette.white, fontSize: FontSizes.sm, fontWeight: FontWeights.bold },
+  cardTitle: { color: Palette.ink, fontSize: FontSizes.sm, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   inlineRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  subText: { color: Palette.slate400, fontSize: 11 },
+  subText: { color: Palette.inkMuted, fontSize: 11 },
   input: {
     height: 44,
     borderRadius: Radii.md,
     borderWidth: 1,
-    borderColor: Palette.slate700,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    color: Palette.white,
+    borderColor: Palette.borderStrong,
+    backgroundColor: Palette.surfaceSubtle,
+    color: Palette.ink,
     paddingHorizontal: 12,
     fontSize: FontSizes.xs,
   },
-  devOtpText: { color: Palette.emerald400, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
-  linkText: { color: Palette.indigo400, fontSize: FontSizes.xs, textAlign: 'center', fontWeight: FontWeights.semibold },
-  dangerLink: { color: Palette.rose500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  devOtpText: { color: Palette.spruce700, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
+  linkText: { color: Palette.spruce900, fontSize: FontSizes.xs, textAlign: 'center', fontWeight: FontWeights.semibold, fontFamily: FontFamilies.semibold},
+  dangerLink: { color: Palette.red500, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   listRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     padding: 10,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    backgroundColor: Palette.surfaceSubtle,
     borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.16)',
+    borderColor: Palette.border,
   },
-  rowTitle: { color: Palette.white, fontSize: FontSizes.xs, fontWeight: FontWeights.bold },
+  rowTitle: { color: Palette.ink, fontSize: FontSizes.xs, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   removeBtn: {
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+    backgroundColor: Palette.dangerSoft,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.35)',
+    borderColor: Palette.dangerBorder,
   },
-  removeText: { color: Palette.rose500, fontSize: 11, fontWeight: FontWeights.bold },
+  removeText: { color: Palette.red500, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
   unblockBtn: {
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radii.md,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    backgroundColor: Palette.spruce50,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
+    borderColor: Palette.spruceBorder,
   },
-  unblockText: { color: Palette.emerald400, fontSize: 11, fontWeight: FontWeights.bold },
+  unblockText: { color: Palette.spruce700, fontSize: 11, fontWeight: FontWeights.bold, fontFamily: FontFamilies.bold},
 });

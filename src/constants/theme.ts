@@ -2,64 +2,103 @@ import '@/global.css';
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
 /**
- * Modern ParkShare color palette & CSS design tokens.
+ * ParkShare Design System — Urban Slate & Forest Spruce
+ * Matches admin-web and web for a unified, non-generic visual identity.
  */
 export const Palette = {
-  // Brand
-  indigo50: '#EEF2FF',
-  indigo100: '#E0E7FF',
-  indigo400: '#818CF8',
-  indigo500: '#6366F1',
-  indigo600: '#4F46E5',
-  indigo700: '#4338CA',
-  indigo900: '#312E81',
-  indigo950: '#1E1B4B',
+  // Forest Spruce Brand
+  spruce950: '#0B2E1A',
+  spruce900: '#14532D',
+  spruce800: '#166534',
+  spruce700: '#15803D',
+  spruce500: '#22C55E',
+  spruce100: '#DCFCE7',
+  spruce50: '#ECFDF3',
+  spruceBorder: '#BBF7D0',
 
-  violet500: '#8B5CF6',
-  violet600: '#7C3AED',
+  // Obsidian Pine (for signature high-contrast cards like Gate Pass / Wallet)
+  rail: '#111514',
+  railSurface: '#1A201E',
+  railBorder: '#2A3330',
+  railMuted: '#8B9691',
+
+  // Off-white Warm Stone Neutrals
+  canvas: '#F5F4F0',
+  surface: '#FFFFFF',
+  surfaceSubtle: '#FAF9F6',
+  surfaceMuted: '#EFECE6',
+  border: '#E5E3DC',
+  borderStrong: '#D2CFC6',
+
+  // Ink Typography
+  ink: '#141615',
+  inkSecondary: '#4B524E',
+  inkMuted: '#78807B',
 
   // Semantic Accents
-  emerald400: '#34D399',
-  emerald500: '#10B981',
-  emerald600: '#059669',
-  cyan400: '#22D3EE',
-  cyan500: '#06B6D4',
-  amber400: '#FBBF24',
-  amber500: '#F59E0B',
-  rose500: '#F43F5E',
-  red500: '#EF4444',
+  teal: '#0F766E',
+  emerald400: '#4ADE80',
+  emerald500: '#15803D',
+  emerald600: '#14532D',
+  amber400: '#F59E0B',
+  amber500: '#B45309',
+  amberSoft: '#FEF3C7',
+  amberBorder: '#FDE68A',
+  rose500: '#DC2626',
+  red500: '#B91C1C',
+  dangerSoft: '#FEF2F2',
+  dangerBorder: '#FECACA',
+  info: '#1D4ED8',
+  infoSoft: '#EFF6FF',
+  infoBorder: '#BFDBFE',
 
-  // Neutrals
+  // Compatibility aliases (mapped to Spruce / Warm Stone so zero purple/indigo leaks)
+  indigo50: '#ECFDF3',
+  indigo100: '#DCFCE7',
+  indigo400: '#15803D',
+  indigo500: '#14532D',
+  indigo600: '#14532D',
+  indigo700: '#0F3D22',
+  indigo900: '#111514',
+  indigo950: '#111514',
+  violet500: '#0F766E',
+  violet600: '#166534',
+  cyan400: '#0D9488',
+  cyan500: '#0F766E',
+
+  // Base Neutrals (light-first)
   white: '#FFFFFF',
-  slate50: '#F8FAFC',
-  slate100: '#F1F5F9',
-  slate200: '#E2E8F0',
-  slate300: '#CBD5E1',
-  slate400: '#94A3B8',
-  slate500: '#64748B',
-  slate600: '#475569',
-  slate700: '#334155',
-  slate800: '#1E293B',
-  slate900: '#0F172A',
-  midnight: '#090D16',
-  glassWhite: 'rgba(255, 255, 255, 0.12)',
-  glassBorder: 'rgba(255, 255, 255, 0.18)',
-  glassDark: 'rgba(15, 23, 42, 0.55)',
+  slate50: '#F5F4F0',
+  slate100: '#EFECE6',
+  slate200: '#E5E3DC',
+  slate300: '#D2CFC6',
+  slate400: '#78807B',
+  slate500: '#4B524E',
+  slate600: '#4B524E',
+  slate700: '#D2CFC6',
+  slate800: '#E5E3DC',
+  slate900: '#141615',
+  midnight: '#F5F4F0',
+  glassWhite: 'rgba(20, 83, 45, 0.08)',
+  glassBorder: '#E5E3DC',
+  glassDark: 'rgba(17, 21, 20, 0.06)',
 } as const;
 
 /**
- * Named linear gradients for expo-linear-gradient.
+ * Restrained, editorial gradients (no neon purple/indigo glow).
  */
 export const Gradients = {
-  brand: [Palette.indigo500, Palette.indigo600, Palette.violet600] as const,
-  hero: [Palette.midnight, Palette.indigo950, Palette.indigo900] as const,
-  emerald: [Palette.emerald400, Palette.emerald600] as const,
-  cyanIndigo: [Palette.cyan500, Palette.indigo600] as const,
-  cardDark: ['rgba(30, 41, 59, 0.92)', 'rgba(15, 23, 42, 0.96)'] as const,
-  cardLight: [Palette.white, Palette.indigo50] as const,
-  amber: [Palette.amber400, Palette.amber500] as const,
-  danger: [Palette.rose500, Palette.red500] as const,
-  softGlow: ['rgba(99, 102, 241, 0.25)', 'rgba(124, 58, 237, 0.08)', 'transparent'] as const,
+  brand: [Palette.spruce900, Palette.spruce800] as const,
+  hero: [Palette.canvas, Palette.canvas] as const,
+  emerald: [Palette.spruce800, Palette.spruce900] as const,
+  tealSpruce: [Palette.teal, Palette.spruce900] as const,
+  cyanIndigo: [Palette.teal, Palette.spruce900] as const,
+  cardDark: [Palette.surface, Palette.surface] as const,
+  cardRail: [Palette.rail, Palette.railSurface] as const,
+  cardLight: [Palette.surface, Palette.surfaceSubtle] as const,
+  amber: ['#D97706', '#B45309'] as const,
+  danger: ['#DC2626', '#B91C1C'] as const,
+  softGlow: ['rgba(20, 83, 45, 0.08)', 'transparent'] as const,
 } as const;
 
 /**
@@ -80,51 +119,62 @@ export const CssVariables = {
 } as const;
 
 /**
- * Light/Dark theme map (kept compatible with existing Expo template hooks).
+ * Light/Dark theme map.
  */
 export const Colors = {
   light: {
-    text: Palette.slate900,
-    background: Palette.slate50,
-    surface: Palette.white,
-    backgroundElement: Palette.slate100,
-    backgroundSelected: Palette.indigo100,
-    textSecondary: Palette.slate500,
-    border: Palette.slate200,
-    primary: Palette.indigo600,
-    accent: Palette.emerald500,
+    text: Palette.ink,
+    background: Palette.canvas,
+    surface: Palette.surface,
+    backgroundElement: Palette.surfaceMuted,
+    backgroundSelected: Palette.spruce50,
+    textSecondary: Palette.inkSecondary,
+    border: Palette.border,
+    primary: Palette.spruce900,
+    accent: Palette.spruce700,
     danger: Palette.red500,
     warning: Palette.amber500,
   },
   dark: {
-    text: Palette.slate50,
-    background: Palette.midnight,
-    surface: '#111827',
-    backgroundElement: Palette.slate800,
-    backgroundSelected: Palette.indigo900,
-    textSecondary: Palette.slate400,
-    border: Palette.slate700,
-    primary: Palette.indigo400,
-    accent: Palette.emerald400,
-    danger: Palette.rose500,
-    warning: Palette.amber400,
+    text: '#E8ECEA',
+    background: '#0E1211',
+    surface: '#141918',
+    backgroundElement: '#1A201E',
+    backgroundSelected: 'rgba(34, 197, 94, 0.14)',
+    textSecondary: '#B5BEB9',
+    border: '#26302D',
+    primary: '#4ADE80',
+    accent: '#22C55E',
+    danger: '#F87171',
+    warning: '#FBBF24',
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+export const FontFamilies = {
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+  extrabold: 'PlusJakartaSans_800ExtraBold',
+  mono: 'IBMPlexMono_400Regular',
+  monoMedium: 'IBMPlexMono_500Medium',
+  monoSemibold: 'IBMPlexMono_600SemiBold',
+} as const;
+
 export const Fonts = Platform.select({
   ios: {
-    sans: 'system-ui',
+    sans: FontFamilies.regular,
     serif: 'ui-serif',
-    rounded: 'ui-rounded',
-    mono: 'ui-monospace',
+    rounded: FontFamilies.medium,
+    mono: FontFamilies.mono,
   },
   default: {
-    sans: 'normal',
+    sans: FontFamilies.regular,
     serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    rounded: FontFamilies.medium,
+    mono: FontFamilies.mono,
   },
   web: {
     sans: 'var(--font-display)',
@@ -173,41 +223,41 @@ export const Spacing = {
 
 export const Radii = {
   sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  '2xl': 24,
+  md: 10,
+  lg: 12,
+  xl: 16,
+  '2xl': 20,
   full: 9999,
 } as const;
 
 export const Shadows: Record<'sm' | 'md' | 'lg' | 'glow', ViewStyle> = {
   sm: {
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    elevation: 2,
+    shadowColor: '#111514',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 1,
   },
   md: {
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.14,
-    shadowRadius: 12,
-    elevation: 5,
+    shadowColor: '#111514',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 2,
   },
   lg: {
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.22,
-    shadowRadius: 20,
-    elevation: 10,
+    shadowColor: '#111514',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 4,
   },
   glow: {
-    shadowColor: Palette.indigo500,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.4,
-    shadowRadius: 18,
-    elevation: 10,
+    shadowColor: Palette.spruce900,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 3,
   },
 };
 
